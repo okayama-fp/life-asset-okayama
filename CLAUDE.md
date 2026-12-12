@@ -75,7 +75,7 @@
    - X画像は Chromium ヘッドレスで生成（`/opt/pw-browsers/chromium-1194/chrome-linux/chrome --headless --screenshot`）。ブランド色（緑 or テーマ色）・正方形・下部にブランド＋CTA
    - X投稿コピペ文は「フック→箇条書き→URL→ハッシュタグ」構成。記事URLを必ず入れる
    - **X投稿コピペ文は必ず140字以内厳守**（無料プラン基準。URLは23字固定カウント・絵文字等は2字換算で計算すること）
-3. **最新ニュース・時事ネタ（日銀短観・経済指標・相場・制度改正の速報等）は、必ず WebSearch で実データを取得してから書く**。知識カットオフ（2026年1月）以降の数字は絶対に推測・捏造しない。出典URLも確認する
+3. **最新ニュース・時事ネタ（日銀短観・経済指標・相場・制度改正の速報等）は、必ず WebSearch で実データを取得してから書く**。自分の知識より新しい可能性がある数字は絶対に推測・捏造しない。出典URLも確認する
 4. 制作物3点セット（記事本体・X画像・コピペ文）に加え、公開の3点セット（①ページ本体 ②blog/index.html カード ③sitemap.xml）も守る
 
 ---
@@ -133,46 +133,11 @@
 
 ---
 
-## ブランチ構成
+## ブランチ・PR運用
 
-| ブランチ | 役割 | 状態 |
-|----------|------|------|
-| `gh-pages` | **本番（GitHub Pages）** | 最新デザイン |
-| `claude/build-website-ZtKcV` | 旧ベースブランチ | 旧デザイン（navy/gold） |
-| `claude/change-default-to-local-Rlmws` | 現在の作業ブランチ | 画像をローカルパスへ変更 |
-
-> **開発ルール**: 必ず専用ブランチで作業し、`gh-pages` へ PR を通してマージする。
-
----
-
-## ページ構成（gh-pages・2026-06-10時点）
-
-| ファイル | 内容 |
-|----------|------|
-| `index.html` | トップページ |
-| `simulation.html` | シミュレーター一覧（12ツール） |
-| `lifeplan.html` | ライフプラン表シミュレーター |
-| `couples-sim.html` | 夫婦の家計シミュレーター |
-| `asset-sim.html` / `fire-sim.html` / `nisa-ideco-sim.html` | 資産運用系 |
-| `retirement-gap.html` / `education-sim.html` | 老後・教育費 |
-| `loan-check.html` / `loan-refinance.html` / `prepayment-sim.html` | 住宅ローン系 |
-| `furusato-sim.html` / `souzoku-sim.html` | 税金系（ふるさと納税・相続税） |
-| `tedori-sim.html` | 手取り計算 |
-| `insurance-check.html` | 保険チェック |
-| `blog/` | ブログ（post-411〜556＋index.html） |
-| `blog-*.html` | ルート直下の特集記事5本 |
-| `contact.html` / `privacy.html` | お問い合わせ・プライバシーポリシー |
-| `js/cookie-consent.js` | Cookie同意バナー（GA4/AdSenseは同意後のみ読込） |
-| `sitemap.xml` | サイトマップ（新ページ追加時に必ず更新） |
-| `images/` | ローカル画像フォルダ |
-
----
-
-## PR運用（2026-06-10時点）
-
-- 旧PR #1〜14 はすべてクローズ・マージ済み
-- 現在は作業ブランチ `claude/change-default-to-local-Rlmws` → `gh-pages` へのsquashマージで運用
-- マージ後は必ず `git fetch origin gh-pages && git merge origin/gh-pages` でブランチを同期する
+- 本番は `gh-pages`（GitHub Pages）。**必ず専用の作業ブランチで作業し、`gh-pages` へ PR を通して squash マージする**
+- マージ後は `git fetch origin gh-pages && git merge origin/gh-pages` で作業ブランチを同期する
+- ページの一覧は `sitemap.xml`・`simulation.html`・`blog/index.html` を正とする（ここに一覧表は持たない）
 
 ---
 
@@ -239,8 +204,6 @@
 
 ---
 
-## 次のアクション（2026-06-10時点）
+## 次のアクション
 
-- [ ] 相続税の個別試算・資産承継プラン（ユーザーから家族構成・資産一覧の提供待ち。汎用版は `souzoku-sim.html` で公開済み）
-- [ ] AdSense審査状況の確認（ユーザー作業）
-- [ ] ブログ記事の定期追加（post-557以降。テンプレート規約に従うこと）
+- 改善バックログ・次にやることは `SITE-DASHBOARD.md` を正とする（ここには書かない）
