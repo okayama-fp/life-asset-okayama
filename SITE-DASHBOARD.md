@@ -95,6 +95,7 @@
 
 | 日付 | 内容 |
 |------|------|
+| 2026-12-12 | ブログ記事3本追加（投資の続け方シリーズ）: blog-yaranakatta-kiroku・blog-kobetsukabu-benchmark・blog-nagasarenai-3kanri。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-02 | ブログ記事追加: blog-okane-kanri-3koza（お金が貯まる人の「お金の管理」・口座3分割と先取り）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新。バックログ: couples-sim.html のmeta descriptionの「無料」を言い換える |
 | 2026-12-02 | ブログ記事追加: blog-ai-okane-hito-ugokasu-202612（AIは「お金」で人を動かせるのか。ユーザーのドライブのエッセイをもとに、詐欺・闇バイトの実データと家計の備えを加えて記事化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
 | 2026-11-30 | ブログ記事追加: blog-rockefeller-okane-kyoiku（ロックフェラー家の「お小遣い帳」に学ぶ子どものお金の教育。ユーザーのドライブの台本を出典確認のうえブログ化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
