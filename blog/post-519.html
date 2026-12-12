@@ -591,7 +591,7 @@ function sendComment(){
   }
   function openGmail() {
     const msg = document.getElementById('chat-msg').value;
-    const subj = encodeURIComponent('ブログ記事からのご相談：' + document.title);
+    const subj = encodeURIComponent('ブログ記事からのお問い合わせ：' + document.title);
     const body = encodeURIComponent(msg + '\n\n---\n記事URL: ' + location.href);
     window.location.href='../contact.html';
   }
