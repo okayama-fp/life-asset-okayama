@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="ライフアセットオフィス">
 <meta name="twitter:card" content="summary">
 <title>夫婦の家計合わせシミュレーター | ライフアセットオフィス</title>
-<meta name="description" content="2人の収入・支出・貯蓄目標を入力するだけ。最適な家計管理スタイルと毎月の貯蓄可能額をFPレベルで自動診断。無料。">
+<meta name="description" content="2人の収入・支出・貯蓄目標を入力するだけ。最適な家計管理スタイルと毎月の貯蓄可能額をFPレベルで自動診断。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Google Analytics -->
@@ -542,7 +542,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       <div class="checklist" id="checklist"></div>
     </div>
 
-    <div class="disclaimer">本ツールは情報提供目的です。実際の家計状況・税制等により結果は異なります。重要な意思決定の前にFP等の専門家へご相談ください。</div>
+    <div class="disclaimer">本ツールは情報提供目的です。実際の家計状況・税制等により結果は異なります。重要な意思決定の前にFP等の専門家へご確認ください。</div>
   </div>
 
   <!-- ─── TAB 2 ─── -->
@@ -1037,7 +1037,7 @@ function update(){
   if(saving<0){
     phases[0].actions.push({title:'赤字の原因費目を特定する',body:'スマホに「マネーフォワードME」をインストールし、銀行・カードを連携。先月の支出を費目別に確認する。',service:'→ マネーフォワードME（無料）'});
     phases[0].actions.push({title:'全サブスクリプションをリストアップ',body:'Netflixや動画配信・音楽・アプリ課金を全て書き出し、2人で使っていないものを即解約。月1,000円×5個=年6万円の節約。',service:'→ スマホの「サブスク管理」設定から確認'});
-    phases[1].actions.push({title:'保険証券を全部引き出して確認',body:'特に掛け捨てでない保険・医療保険が高額なケースが多い。「ほけんの窓口」で適正額を確認するか、専門家に相談を。',service:'→ ほけんの窓口（全国店舗）'});
+    phases[1].actions.push({title:'保険証券を全部引き出して確認',body:'特に掛け捨てでない保険・医療保険が高額なケースが多い。「ほけんの窓口」で適正額を確認するか、専門家に確認を。',service:'→ ほけんの窓口（全国店舗）'});
   } else if(savingRate<15){
     phases[0].actions.push({title:'先取り貯蓄の自動振替を今日設定',body:'ネットバンクにログインし、給料日翌日に貯蓄口座へ'+fmtMan(Math.max(1,Math.floor(saving*0.8)))+'の自動振替を設定。「余ったら貯める」はゼロになりがち。',service:'→ ネット銀行の自動振替機能を活用（各社・設定無料）'});
     phases[1].actions.push({title:'通信費を格安SIMに変更',body:'大手キャリアから格安SIM（IIJmio・povo・mineoなど）に変えると2人で月1〜2万節約できる。手続きは30分。',service:'→ 格安SIM各社で比較検討（IIJmio・povo・mineoなど料金は変動します）'});

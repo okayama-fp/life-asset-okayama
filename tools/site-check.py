@@ -14,7 +14,14 @@ ROOT = Path(__file__).resolve().parent.parent
 GA4_ID = "G-PKDH2DR522"
 
 # 本文に書いてはいけない表現（ユーザー指示による規約）
-FORBIDDEN_WORDS = ["中立", "売り込みなし", "登録無料", "登録不要", "非営利"]
+FORBIDDEN_WORDS = ["中立", "売り込みなし", "登録無料", "登録不要", "非営利", "非営業", "FP情報サイト", "岡山"]
+
+# 原則禁止だが、営業目的でない事実・公的窓口の文脈だけ許可する語（2026-12-12 追加）
+# 前後20字にいずれかのパターンがあれば許可。それ以外は「高」で報告する
+CONTEXT_WORDS = {
+    "相談": r"警察|#9110|188|相談窓口|相談専用|税務相談|相談事例|相談室|必ず相談するよう|早期相談|返済困難|金融機関に相談|労働局",
+    "無料": r"送料|手数料|開設|年会費|トライアル|医療費|保険に無料|設定無料|仮想口座|マネーフォワード|黙っていること|無料の場合|無料〜|条件変更|制度の確認|ネット系銀行|インターネットバンキング|多くが無料|<td>無料</td>",
+}
 
 # チェック対象外（テンプレート・部品など）
 EXCLUDE_FILES = {"google3a26dd3b04d70cbf.html"}
@@ -95,6 +102,11 @@ def check_forbidden_words(path, html):
             i = text.find(w)
             ctx = re.sub(r"\s+", " ", text[max(0, i - 20):i + 25]).strip()
             add("高", r, f"禁止ワード「{w}」が本文にある（…{ctx}…）")
+    for w, ok in CONTEXT_WORDS.items():
+        for m in re.finditer(re.escape(w), text):
+            ctx = re.sub(r"\s+", " ", text[max(0, m.start() - 20):m.end() + 20]).strip()
+            if not re.search(ok, ctx):
+                add("高", r, f"禁止ワード「{w}」が営業的な文脈で使われている（…{ctx}…）")
 
 
 def check_bare_nav_selector(path, html):

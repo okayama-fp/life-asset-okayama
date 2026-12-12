@@ -887,7 +887,7 @@ function triggerSquareEvent(pos, p, cb) {
             '子どもが独立し、ローンも終わりに近づくと\n' +
             '必要な保障額が減るため、保険料を削減できます。\n\n' +
             '不要な保険を解約して <strong>+15万円</strong>（節約分）が浮きました！\n\n' +
-            '💡 保険の見直しはFPへの相談がおすすめです。',
+            '💡 保険の見直しは専門家の意見も参考にしましょう。',
         });
       }
       break;
@@ -900,7 +900,7 @@ function triggerSquareEvent(pos, p, cb) {
       ];
       var tax = taxVariants[Math.floor(Math.random() * taxVariants.length)];
       if (pos === 33) {
-        tax = { emoji:'💸', title:'相続税を支払いました', amt:-40, explain: '<strong>相続税</strong>とは、財産を相続したときにかかる税金。\n基礎控除：3,000万円 + 600万円 × 法定相続人の数\n\n例：相続人が2人なら\n　3,000 + 600×2 ＝ 4,200万円まで非課税！\n\n💡 相続対策には生前贈与・生命保険・相続税対策の不動産活用などがあります。\n早めにFPや税理士に相談しましょう。' };
+        tax = { emoji:'💸', title:'相続税を支払いました', amt:-40, explain: '<strong>相続税</strong>とは、財産を相続したときにかかる税金。\n基礎控除：3,000万円 + 600万円 × 法定相続人の数\n\n例：相続人が2人なら\n　3,000 + 600×2 ＝ 4,200万円まで非課税！\n\n💡 相続対策には生前贈与・生命保険・相続税対策の不動産活用などがあります。\n早めにFPや税理士に確認しましょう。' };
       }
       applyMoney(p, tax.amt, cb, {
         emoji: tax.emoji, title: tax.title, resultText: tax.amt + '万円', resultClass:'minus',
@@ -1025,7 +1025,7 @@ function triggerSquareEvent(pos, p, cb) {
             '今回は手続き費用として <strong>-30万円</strong> の出費に。\n\n' +
             '💡 相続はトラブルになりやすいため、<strong>遺言書</strong>の作成や\n' +
             '家族での話し合いが事前に重要です。\n' +
-            '司法書士や弁護士への相談も検討しましょう。',
+            '司法書士や弁護士への確認も検討しましょう。',
         });
       }
       break;
