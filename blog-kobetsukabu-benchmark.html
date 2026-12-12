@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/images/life-asset-kun-small.png" type="image/png">
+<link rel="canonical" href="https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html">
+<title>個別株は「オルカン」に勝てたか？｜自分の投資判断を数字で検証する方法｜Life Asset</title>
+<meta name="description" content="個別株で利益が出ていても、それが自分の判断の成果とは限りません。同じ日に同じ金額をオルカン（全世界株式インデックスファンド）に入れていたらどうなっていたかと比べる「ベンチマーク比較」なら、判断の実力を数字で確かめられます。基準価額を使った計算方法と、勝ち負けの受け止め方を整理します。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="個別株は「オルカン」に勝てたか？自分の判断を数字で検証する">
+<meta property="og:description" content="個別株の利益＝判断の実力、とは限りません。同じ日に同じ金額をオルカンに入れていた場合と比べれば、自分の判断が市場平均に勝てたかがわかります。計算方法を例つきで整理します。">
+<meta property="og:url" content="https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html">
+<meta property="og:site_name" content="ライフアセットオフィス">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://lifeassetoffice.net/images/og-kobetsukabu-benchmark.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="個別株は「オルカン」に勝てたか？自分の判断を数字で検証する">
+<meta name="twitter:description" content="個別株の利益＝判断の実力、とは限りません。同じ日に同じ金額をオルカンに入れていた場合と比べれば、自分の判断が市場平均に勝てたかがわかります。計算方法を例つきで整理します。">
+<meta name="twitter:image" content="https://lifeassetoffice.net/images/og-kobetsukabu-benchmark.png">
+<meta name="twitter:site" content="@lifeasset_fp">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PKDH2DR522');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1a7a4a;--green-dark:#1a3d2b;--green-light:#22c55e;
+  --green-pale:#dcfce7;--green-mid:#bbf7d0;
+  --red:#c0392b;--red-pale:#fdecea;
+  --yellow:#b7860b;--yellow-pale:#fef6e4;
+  --blue:#1a4fa0;--blue-pale:#e8f0fb;
+  --ink:#1e293b;--navy:#1a3d2b;--paper:#f8fafc;--cream:#f0fdf4;
+  --muted:#64748b;--border:#e2e8f0;--white:#fff;
+  --shadow:0 4px 28px rgba(0,0,0,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);line-height:2;font-size:16px}
+
+.topnav{background:var(--white);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{font-size:17px;font-weight:900;color:var(--green)}
+.nav-logo span{font-size:10px;font-weight:400;color:var(--muted);display:block;line-height:1.2}
+.nav-links{display:flex;gap:24px;font-size:13px}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer}
+@media(max-width:640px){.nav-links{display:none}}
+
+.hero{background-color:#1a3d2b;background-image:linear-gradient(135deg,#1a3d2b 0%,#1f5c40 60%,#1a5fac 100%);padding:72px 28px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 32px)}
+.hero-inner{max-width:740px;margin:0 auto;position:relative;z-index:1}
+.hero-cat{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:4px 12px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.1em;margin-bottom:20px}
+.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(20px,3.8vw,34px);font-weight:900;color:#fff;line-height:1.45;margin-bottom:16px}
+.hero h1 em{color:#7ee8a2;font-style:normal}
+.hero-meta{display:flex;gap:20px;font-size:12px;color:rgba(255,255,255,.5);font-family:'DM Mono',monospace;flex-wrap:wrap}
+article{max-width:740px;margin:0 auto;padding:56px 28px 80px}
+.lead{font-size:16.5px;line-height:2.1;margin-bottom:40px;color:#222;padding:26px 30px;background:var(--white);border-radius:8px;border:1px solid var(--border);border-top:4px solid var(--green);box-shadow:var(--shadow)}
+.toc{background:var(--cream);border:1px solid var(--green-mid);border-left:4px solid var(--green);padding:24px 28px;margin-bottom:52px;border-radius:0 8px 8px 0}
+.toc li::marker{color:var(--green);font-weight:900}
+.toc-title{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.toc ol{padding-left:18px}
+.toc li{margin:7px 0;font-size:14px}
+.toc a{color:var(--green);text-decoration:none;font-weight:500}
+.toc a:hover{text-decoration:underline}
+section{scroll-margin-top:80px}
+h2{font-family:'Noto Serif JP',serif;font-size:clamp(18px,2.8vw,24px);font-weight:900;color:var(--navy);margin:64px 0 22px;padding:12px 18px;border-left:6px solid var(--green);background:linear-gradient(90deg,var(--green-pale),rgba(220,252,231,0));border-radius:0 10px 10px 0;line-height:1.5}
+h3{font-family:'Noto Serif JP',serif;font-size:17px;font-weight:700;color:var(--navy);margin:38px 0 14px;padding:4px 0 4px 12px;border-left:3px solid var(--green-light);line-height:1.6}
+p{margin-bottom:20px}
+section > p strong,.lead strong{color:var(--navy);background:linear-gradient(transparent 62%,var(--green-mid) 62%);padding:0 2px}
+.callout{padding:18px 22px;margin:28px 0;border-radius:0 8px 8px 0;font-size:14.5px;line-height:2}
+.callout-key{background:var(--green-pale);border-left:4px solid var(--green)}
+.callout-warn{background:var(--yellow-pale);border-left:4px solid var(--yellow)}
+.callout-danger{background:var(--red-pale);border-left:4px solid var(--red)}
+.pull-quote{font-family:'Noto Serif JP',serif;font-size:clamp(16px,2.3vw,21px);font-weight:700;line-height:1.85;color:var(--green-dark);padding:28px 32px;margin:44px 0;border-left:4px solid var(--green);background:var(--green-pale);border-radius:0 8px 8px 0}
+.case-box{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:22px 24px;margin:28px 0;box-shadow:var(--shadow)}
+.case-label{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--navy);padding:3px 10px;border-radius:3px;margin-bottom:12px}
+.case-box p{font-size:14px;line-height:1.95;margin-bottom:10px}
+.case-box p:last-child{margin-bottom:0}
+.table-wrap{overflow-x:auto;margin:26px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:linear-gradient(135deg,var(--navy),#1f5c40);color:#fff;padding:11px 14px;text-align:left;font-size:12px;font-weight:700}
+td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.8}
+tr:nth-child(even) td{background:var(--cream)}
+td strong{color:var(--green-dark)}
+.num{font-family:'DM Mono',monospace;font-weight:500}
+.checklist{list-style:none;margin:18px 0}
+.checklist li{display:flex;gap:12px;padding:10px 0;font-size:14.5px;border-bottom:1px dotted var(--border);line-height:1.85;align-items:flex-start}
+.checklist li:last-child{border:none}
+.ck,.ck-x{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:900;flex-shrink:0;margin-top:5px;line-height:1}
+.ck{background:var(--green-pale);color:var(--green);border:1.5px solid var(--green-mid)}
+.ck-x{background:var(--red-pale);color:var(--red);border:1.5px solid #f5c6c0}
+.checklist li strong{color:var(--navy)}
+.tool-cta{background:linear-gradient(135deg,var(--green-dark),var(--green));border-radius:14px;padding:26px;margin:44px 0;color:#fff;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tool-cta-text{flex:1;min-width:240px}
+.tool-cta h3{font-size:16px;font-weight:700;margin:0 0 6px;padding:0;border:none;font-family:'Noto Sans JP',sans-serif}
+.tool-cta p{font-size:13px;color:rgba(255,255,255,.82);margin:0;line-height:1.8}
+.tool-cta-btn{background:#fff;color:var(--green);border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:900;font-family:inherit;cursor:pointer;flex-shrink:0;transition:all .2s;white-space:nowrap;text-decoration:none;display:inline-block}
+.tool-cta-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+hr{border:none;height:3px;background:linear-gradient(90deg,var(--green-mid),rgba(187,247,208,0));border-radius:2px;margin:54px 0}
+.related{background:var(--cream);border:1px solid var(--green-mid);border-radius:12px;padding:22px 24px;margin:40px 0}
+.related-title{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.related a{display:block;color:var(--green);text-decoration:none;font-size:14px;font-weight:500;padding:6px 0;border-bottom:1px dotted var(--border)}
+.related a:last-child{border:none}
+.related a:hover{text-decoration:underline}
+.author{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:48px}
+.author-avatar{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;flex-shrink:0}
+.author-name{font-size:14px;font-weight:700;margin-bottom:4px}
+.author-bio{font-size:13px;color:var(--muted);line-height:1.9}
+.disclaimer{background:#fff8e1;border-left:3px solid var(--yellow);border-radius:0 6px 6px 0;padding:12px 16px;font-size:12px;color:#856404;margin-top:28px;line-height:1.9}
+footer{background:var(--navy);color:rgba(255,255,255,.85);padding:32px 24px 24px;text-align:center}
+.footer-logo{font-size:1rem;font-weight:700;margin-bottom:8px}
+footer p{font-size:0.72rem;opacity:.7;margin:12px 0 0}
+footer a{color:var(--green-light);text-decoration:underline}
+@media(max-width:600px){article{padding:40px 18px 60px}.hero{padding:48px 18px 56px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html#article","url":"https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html","headline":"個別株は「オルカン」に勝てたか？｜自分の投資判断を数字で検証する方法","description":"個別株で利益が出ていても、それが自分の判断の成果とは限りません。同じ日に同じ金額をオルカン（全世界株式インデックスファンド）に入れていたらどうなっていたかと比べる「ベンチマーク比較」なら、判断の実力を数字で確かめられます。基準価額を使った計算方法と、勝ち負けの受け止め方を整理します。","datePublished":"2026-12-12T00:00:00+09:00","dateModified":"2026-12-12T00:00:00+09:00","author":{"@type":"Organization","name":"ライフアセットオフィス FP","url":"https://lifeassetoffice.net/"},"publisher":{"@type":"Organization","name":"ライフアセットオフィス","url":"https://lifeassetoffice.net/","logo":{"@type":"ImageObject","url":"https://lifeassetoffice.net/images/fp-avatar.png"}},"image":"https://lifeassetoffice.net/images/og-kobetsukabu-benchmark.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://lifeassetoffice.net/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://lifeassetoffice.net/blog/"},{"@type":"ListItem","position":3,"name":"個別株は「オルカン」に勝てたか？","item":"https://lifeassetoffice.net/blog-kobetsukabu-benchmark.html"}]}]}
+</script>
+<script src="/js/cookie-consent.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-logo">Life Asset<span>あなたの未来に、確かな安心と成長を。</span></div>
+  <div class="nav-links">
+    <a href="/">ホーム</a><a href="/simulation.html">シミュレーター</a><a href="/blog/">ブログ</a>
+  </div>
+  <button class="nav-cta" onclick="window.location.href='/contact.html'">お問い合わせ</button>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-cat">資産運用・投資の検証</div>
+    <h1>個別株は<em>「オルカン」</em>に勝てたか？<br>自分の投資判断を<br>数字で検証する方法</h1>
+    <div class="hero-meta">
+      <span>2026年12月12日</span><span>読了約14分</span><span>Life Asset FP編集部</span>
+    </div>
+  </div>
+</div>
+<article>
+  <div class="lead">
+    資産の大部分をオルカン（全世界株式のインデックスファンド）で持ち、残りの1割ほどで個別株を買っている。そんな人は少なくありません。個別株で利益が出ていると、「自分の目利きが当たった」と感じるものです。<br><br>
+    ところが、<strong>利益が出ていることと、判断がよかったことは別の話</strong>です。相場全体が上がっている時期は、どの株を買ってもある程度は利益が出ます。本当に知りたいのは、「同じお金をオルカンに入れておくより、よい結果だったか」です。<br><br>
+    この記事では、その比べ方を整理します。結論を先に書くと、次の3点です。<br>
+    ①比べる相手（<strong>ベンチマーク</strong>）を、ふだんの主力であるオルカンに決める<br>
+    ②個別株を買った日と金額ごとに、<strong>同じ日に同じ金額でオルカンを買っていたら</strong>を計算する<br>
+    ③1回の勝ち負けではなく、<strong>全体の合計と、何年分かの傾向</strong>で判断する
+  </div>
+  <nav class="toc">
+    <div class="toc-title">目次</div>
+    <ol>
+      <li><a href="#sec1">利益が出ている＝判断がよかった、ではない理由</a></li>
+      <li><a href="#sec2">ベンチマークとは何か｜比べる相手を決める</a></li>
+      <li><a href="#sec3">計算方法｜「同じ日にオルカンを買っていたら」</a></li>
+      <li><a href="#sec4">例で計算してみる｜勝ったつもりが負けていた</a></li>
+      <li><a href="#sec5">結果の受け止め方｜負けていたら、どうするか</a></li>
+      <li><a href="#sec6">記録シートの作り方</a></li>
+      <li><a href="#sec7">よくある質問</a></li>
+    </ol>
+  </nav>
+
+  <section id="sec1">
+    <h2>利益が出ている＝判断がよかった、ではない理由</h2>
+    <p>株式投資の利益は、大きく2つに分けられます。1つは<strong>相場全体が上がったことによる利益</strong>、もう1つは<strong>銘柄を選んだ判断による利益</strong>です。</p>
+    <p>たとえば、世界の株価が1年で20%上がった年に、自分の個別株が15%上がったとします。15%の利益は出ていますが、何も考えずに全世界株式を持っていれば20%増えていたはずです。この場合、銘柄選びの判断は、市場の平均より5ポイント劣っていたことになります。</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>ケース</th><th>個別株</th><th>世界の株価</th><th>判断の評価</th></tr>
+        <tr><td>A</td><td class="num">+15%</td><td class="num">+20%</td><td>利益は出たが、<strong>平均に5ポイント負け</strong></td></tr>
+        <tr><td>B</td><td class="num">−5%</td><td class="num">−15%</td><td>損は出たが、<strong>平均に10ポイント勝ち</strong></td></tr>
+        <tr><td>C</td><td class="num">+25%</td><td class="num">+20%</td><td>利益が出て、<strong>平均に5ポイント勝ち</strong></td></tr>
+      </table>
+    </div>
+    <p>ケースBのように、損が出ていても判断としては優れていた、ということもあります。<strong>自分の判断の実力は、口座の損益だけでは見えない</strong>のです。</p>
+    <div class="pull-quote">
+      「いくら儲かったか」ではなく「平均より上だったか」。判断の実力は、比べる相手がいて初めて見える。
+    </div>
+  </section>
+
+  <section id="sec2">
+    <h2>ベンチマークとは何か｜比べる相手を決める</h2>
+    <p>比べる相手のことを<strong>ベンチマーク</strong>と言います。投資信託の世界では、「このファンドは日経平均株価に勝てたか」のように、成績を測るものさしとして使われています。</p>
+    <p>個人の投資で、何をベンチマークにするかは自由です。ただ、いちばん意味があるのは、<strong>「そのお金を、ふだんの主力の商品に入れていたら」</strong>という比べ方です。オルカン中心の人なら、オルカンをベンチマークにします。個別株に回したお金は、本来オルカンに入れることもできたお金だからです。</p>
+    <ul class="checklist">
+      <li><span class="ck">✓</span><div><strong>オルカン中心の人：</strong>ベンチマークはオルカン（全世界株式）。</div></li>
+      <li><span class="ck">✓</span><div><strong>日本株の個別株だけを見たい人：</strong>TOPIX（東証株価指数）に連動するファンドでも比べられます。</div></li>
+      <li><span class="ck">✓</span><div><strong>米国株の個別株だけを見たい人：</strong>S&amp;P500に連動するファンドでも比べられます。</div></li>
+      <li><span class="ck-x">×</span><div><strong>途中で比べる相手を変えない：</strong>負けたときだけ別のものさしを持ち出すと、検証の意味がなくなります。</div></li>
+    </ul>
+    <div class="callout callout-key">
+      <strong>ポイント：</strong>ベンチマークは「勝ちやすい相手」ではなく、「本当はそこに入れていたはずの相手」を選びます。迷ったら、自分が一番多く持っている商品にするのがわかりやすい方法です。
+    </div>
+  </section>
+
+  <section id="sec3">
+    <h2>計算方法｜「同じ日にオルカンを買っていたら」</h2>
+    <p>計算に使うのは、投資信託の<strong>基準価額</strong>です。基準価額とは、投資信託の値段のことで、多くは1万口あたりの金額で表示されます。過去の基準価額は、運用会社のホームページや証券会社のサイトで調べられます。</p>
+    <p>手順は次の3ステップです。</p>
+    <ul class="checklist">
+      <li><span class="ck">1</span><div><strong>個別株を買った日と金額を書き出す：</strong>証券口座の取引履歴から、買った日・銘柄・金額（手数料込み）を一覧にします。</div></li>
+      <li><span class="ck">2</span><div><strong>その日のオルカンの基準価額を調べる：</strong>買った日ごとに、オルカンの基準価額をメモします。</div></li>
+      <li><span class="ck">3</span><div><strong>「今の価値」を計算する：</strong>買った金額 × 今日の基準価額 ÷ 買った日の基準価額。これが「同じ日にオルカンを買っていたら、今いくらになっていたか」です。</div></li>
+    </ul>
+    <div class="callout callout-key">
+      <strong>計算式：</strong>オルカンだった場合の今の価値 ＝ 投資額 ×（今日の基準価額 ÷ 買った日の基準価額）
+    </div>
+    <p>個別株の側は、<strong>今の評価額に、これまで受け取った配当金を足した金額</strong>で比べます。オルカンは配当を自動で再投資し、基準価額に反映させる仕組みのため、個別株の配当も足さないと公平な比較になりません。すでに売った銘柄は、売った金額で計算します。</p>
+    <div class="callout callout-warn">
+      <strong>注意：</strong>個別株を売って、そのお金で別の株を買った場合は、最初に買った日のお金がずっと「個別株の枠」で動いていたと考えて、最初の投資額と最初の日の基準価額で比べます。乗り換えのたびに計算をやり直すと、乗り換えの判断が評価に入らなくなります。
+    </div>
+  </section>
+
+  <section id="sec4">
+    <h2>例で計算してみる｜勝ったつもりが負けていた</h2>
+    <p>実際に数字を当てはめてみましょう。個別株を3回に分けて、合計100万円買った例です。今日のオルカンの基準価額は30,000円とします。</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>銘柄</th><th>投資額</th><th>買った日の<br>基準価額</th><th>個別株の<br>今の価値</th><th>オルカンだったら</th><th>差</th></tr>
+        <tr><td>銘柄A</td><td class="num">30万円</td><td class="num">20,000円</td><td class="num">42万円</td><td class="num">45万円</td><td class="num">−3万円</td></tr>
+        <tr><td>銘柄B</td><td class="num">40万円</td><td class="num">24,000円</td><td class="num">36万円</td><td class="num">50万円</td><td class="num">−14万円</td></tr>
+        <tr><td>銘柄C</td><td class="num">30万円</td><td class="num">25,000円</td><td class="num">48万円</td><td class="num">36万円</td><td class="num">+12万円</td></tr>
+        <tr><td>配当金（合計）</td><td>—</td><td>—</td><td class="num">3万円</td><td>（基準価額に反映済み）</td><td class="num">+3万円</td></tr>
+        <tr><td><strong>合計</strong></td><td class="num"><strong>100万円</strong></td><td>—</td><td class="num"><strong>129万円</strong></td><td class="num"><strong>131万円</strong></td><td class="num"><strong>−2万円</strong></td></tr>
+      </table>
+    </div>
+    <p>個別株だけを見ると、100万円が129万円になり、<strong>29万円の利益</strong>です。口座の画面では「うまくいった」と感じるでしょう。ところが同じ日に同じ金額をオルカンに入れていれば131万円になっていました。<strong>判断としては、市場平均に2万円負けていた</strong>ことになります。</p>
+    <p>銘柄ごとに見ると、さらに多くのことがわかります。銘柄Cは平均に12万円勝っていて、判断がうまくいった例です。一方、銘柄Bは14万円負けていて、全体の足を引っ張っています。「なぜCは当たり、Bは外れたのか」を買ったときのメモと見比べると、自分の得意・不得意が見えてきます。</p>
+    <div class="case-box">
+      <div class="case-label">この例からわかること</div>
+      <p>・利益が出ていても、平均に負けていることは珍しくない</p>
+      <p>・勝った銘柄の印象は強く残り、負けた銘柄は忘れやすい。合計で見ないと実力を見誤る</p>
+      <p>・手数料や税金を入れると、個別株側の差はさらに広がることが多い</p>
+    </div>
+  </section>
+
+  <section id="sec5">
+    <h2>結果の受け止め方｜負けていたら、どうするか</h2>
+    <p>検証の結果は、大きく3つに分かれます。どの結果でも、受け止め方が大切です。</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>結果</th><th>意味</th><th>考えられる対応</th></tr>
+        <tr><td><strong>3年以上、平均に勝っている</strong></td><td>判断に一定の力がある可能性</td><td>今の割合を続ける。ただし運の可能性も忘れない</td></tr>
+        <tr><td><strong>勝ったり負けたり、ほぼ互角</strong></td><td>手間をかけて平均並み</td><td>個別株は「楽しみ枠」と割り切る。割合は増やさない</td></tr>
+        <tr><td><strong>平均に負け続けている</strong></td><td>判断が平均を下回っている</td><td>個別株の割合を減らす、または買う理由を見直す</td></tr>
+      </table>
+    </div>
+    <p>厳しく言えば、プロの運用者でも、長い期間にわたって市場平均に勝ち続けるのは簡単ではありません。株価指数に勝つことを目指すアクティブファンドの多くが、長期では指数に届いていないという調査は、日米ともにくり返し報告されています。<strong>個人が平均に負けていても、恥ずかしいことではありません</strong>。</p>
+    <p>大事なのは、負けていたとわかったときに、それを認められるかどうかです。「自分は銘柄選びが得意ではない」とわかれば、オルカンの割合を増やすという判断ができます。それは失敗ではなく、<strong>検証にもとづいて方針を直せた</strong>という、立派な成果です。</p>
+    <div class="pull-quote">
+      平均に負けたとわかって方針を直せる人は、負けたことに気づかないまま続ける人より、ずっと先を行っている。
+    </div>
+    <p>反対に、勝っていた場合も注意が必要です。1年や2年の勝ちは、運で説明できることが多いからです。<strong>少なくとも3年、できれば5年以上</strong>の記録を見てから、「判断の力」と呼ぶようにしましょう。</p>
+  </section>
+
+  <section id="sec6">
+    <h2>記録シートの作り方</h2>
+    <p>表計算ソフトやスマホのメモで、次の列を用意すれば十分です。</p>
+    <ul class="checklist">
+      <li><span class="ck">✓</span><div><strong>買った日・銘柄・投資額：</strong>手数料を含めた金額で記録します。</div></li>
+      <li><span class="ck">✓</span><div><strong>その日のオルカンの基準価額：</strong>買ったその日に記録しておくと、後で調べる手間が省けます。</div></li>
+      <li><span class="ck">✓</span><div><strong>買った理由（一言）：</strong>「業績が伸びている」「配当がほしい」など。検証のときに、どの理由が当たりやすいかがわかります。</div></li>
+      <li><span class="ck">✓</span><div><strong>受け取った配当金：</strong>税引き後の金額を足していきます。</div></li>
+      <li><span class="ck">✓</span><div><strong>年に1回の比較結果：</strong>年末などに、個別株の合計とオルカンだった場合の合計を並べて書きます。</div></li>
+    </ul>
+    <p>この記録は、<a href="/blog-yaranakatta-kiroku.html">「やらなかったこと」を記録する投資ノート</a>と組み合わせると、さらに役立ちます。オルカンを持ち続けた判断と、個別株を選んだ判断。その両方を数字で残すことで、自分の投資のどこに実力があり、どこが運だったのかが見えてきます。</p>
+    <div class="tool-cta">
+      <div class="tool-cta-text">
+        <h3>積立を続けた場合の資産の伸びを試算する</h3>
+        <p>月々の積立額と期間を入れて、NISA・iDeCoで運用した場合の将来の資産額の目安を確認できます。</p>
+      </div>
+      <a href="/nisa-ideco-sim.html" class="tool-cta-btn">NISA・iDeCoを試算する</a>
+    </div>
+  </section>
+
+  <section id="sec7">
+    <h2>よくある質問</h2>
+    <h3>Q. 過去の基準価額はどこで調べられますか？</h3>
+    <p>A. 運用会社のホームページに、日付ごとの基準価額の一覧が載っています。多くの証券会社のサイトでも、ファンドのページから過去の基準価額を確認できます。</p>
+    <h3>Q. 為替の影響はどう考えればいいですか？</h3>
+    <p>A. オルカンの基準価額は円で計算されているため、為替の動きはすでに含まれています。米国株などを円で買っている場合も、円での投資額と円での評価額を使えば、そのまま比べられます。</p>
+    <h3>Q. NISA口座と特定口座が混ざっています。</h3>
+    <p>A. まずは税金を考えずに比べるのがわかりやすい方法です。より正確に比べたい場合は、特定口座の個別株は税引き後の金額で比べ、オルカンもそのお金を入れたはずの口座の税金で計算します。</p>
+    <h3>Q. 個別株は持たないほうがいいということですか？</h3>
+    <p>A. そうではありません。企業を調べる楽しさや、株主優待などの楽しみもあります。大切なのは、その楽しみにいくら払っているかを知ったうえで続けることです。検証はそのための道具です。</p>
+
+    <div class="related">
+      <div class="related-title">あわせて読みたい</div>
+      <a href="/blog-yaranakatta-kiroku.html">長期投資の成果は「やらなかったこと」に出る｜判断を見える形にする投資ノート</a>
+      <a href="/blog-nagasarenai-3kanri.html">暴落・SNS・うまい話に流されない｜長期投資を続けるための4つの管理術</a>
+      <a href="/blog-tesuryo-trap.html">投資の手数料の落とし穴</a>
+      <a href="/blog-kabuka-rangeka-nisa-202610.html">株価が乱高下したときのNISAとのつき合い方</a>
+    </div>
+
+    <p>個別株の利益が出ているときこそ、比べる相手を置いて確かめる。<strong>平均に勝っていれば根拠のある自信に、負けていれば方針を直す材料に</strong>なります。どちらに転んでも、数字で確かめた人の投資は一段強くなります。</p>
+  </section>
+
+  <div class="author">
+    <div class="author-avatar">FP</div>
+    <div>
+      <div class="author-name">Life Asset FP編集部</div>
+      <p class="author-bio">住宅ローン・資産運用・老後資金・家計管理など、暮らしに直結するお金の知識を発信しています。特定の金融商品の販売・仲介は行っておりません。</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ 本記事は一般的な情報提供を目的としており、特定の金融機関・金融商品・銘柄・投資判断を推奨するものではありません。「オルカン」は全世界株式に連動するインデックスファンドの通称として用いています。計算例の銘柄・金額・基準価額は説明のための仮の数字で、実在の銘柄や将来の運用成果を示すものではありません。投資には元本割れのリスクがあります。当サイトは金融商品取引業（投資助言業）の登録を受けておりません。
+  </div>
+
+</article>
+
+<p style="max-width:740px;margin:0 auto 16px;padding:0 28px;font-size:10px;color:#94a3b8;">🤖 AI生成コンテンツを含みます。計算例は説明のための仮の数字です（2026年12月12日時点）。</p>
+<footer>
+  <div class="footer-logo">Life Asset</div>
+  <p>ライフアセットオフィス</p>
+  <p>© 2026 ライフアセットオフィス｜<a href="/privacy.html">プライバシーポリシー</a>｜<a href="/contact.html">お問い合わせ</a></p>
+  <p>本サイトの情報は参考情報であり投資助言・税務助言ではありません。当サイトは投資助言業・税理士業の登録を受けていません。</p>
+</footer>
+</body>
+</html>
