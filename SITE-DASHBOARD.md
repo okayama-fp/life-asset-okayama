@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-13（シミュレーター→記事の導線追加後） ｜ 状態: 🟢 site-check.py 問題ゼロ（134ファイル）**
+**最終チェック: 2026-12-14（スマホ横はみ出し・夫婦シミュレーターの文言修正後） ｜ 状態: 🟢 site-check.py 問題ゼロ（134ファイル）**
 
 ---
 
@@ -43,7 +43,8 @@
 
 | 優先度 | 項目 | 理由 |
 |--------|------|------|
-| 2026-12-13 | 導線の改善: シミュレーター16ページに「この結果に関連する記事」（各3本・既存記事）を追加。13ページはシミュレーター直後（解説・FAQの前）、couples-sim は免責欄の前、lifeplan はフッター前、rent-vs-buy は結果エリアの後。あわせて couples-sim.html の不具合2件を修正: ①idecoRate が updateGoal の中で定義されていてアクションプラン側から呼べず「idecoRate is not defined」で途中停止していた（iDeCoの行動プランが出なかった）→共通の位置へ移動 ②fmtMan()（「万」付きで返す）の後ろにさらに「万」「万円」を付けていた28か所で「20万万」などと表示→修正。**次の候補**: asset-sim・couples-sim・prepayment-sim はスマホ幅（390px）で横スクロールが出る（既存）。couples-sim のアクションプラン文言に特定サービス名（銀行・家計簿アプリ等）の推奨表現あり→営業的表現ルールに照らして見直し |
+| 2026-12-14 | スマホ表示とシミュレーター文言の修正: ①asset-sim・prepayment-sim の .tool-grid の子要素に min-width:0 を指定し、390px幅での横はみ出し（394px・442px）を解消（繰り上げ返済の比較表は従来どおり枠内で横スクロール） ②couples-sim の家計ヘルススコア（ゲージ＋コメント）を600px以下で縦並びにし、横はみ出し（473px）を解消 ③couples-sim の行動プラン等から特定の銀行・家計簿アプリ・保険ショップ・不動産サイト・格安SIM・投資信託の名前と「無料」を外し、機能ベースの一般的な表現に変更。「今すぐ特定ファンドで自動積立設定してください」という投資助言に近い文を、商品の選び方の観点を示す中立的な文に変更 |
+| 2026-12-13 | 導線の改善: シミュレーター16ページに「この結果に関連する記事」（各3本・既存記事）を追加。13ページはシミュレーター直後（解説・FAQの前）、couples-sim は免責欄の前、lifeplan はフッター前、rent-vs-buy は結果エリアの後。あわせて couples-sim.html の不具合2件を修正: ①idecoRate が updateGoal の中で定義されていてアクションプラン側から呼べず「idecoRate is not defined」で途中停止していた（iDeCoの行動プランが出なかった）→共通の位置へ移動 ②fmtMan()（「万」付きで返す）の後ろにさらに「万」「万円」を付けていた28か所で「20万万」などと表示→修正。→ 2026-12-14 対応済み（下の行） |
 | 2026-12-13 | OGP・画像の整備（サイト全体チェックの指摘への対応）: ①og:image が無かった53ページに追加（ブログ記事27本は記事ごとのOGP画像 images/og-*.jpg を新規作成、シミュレーター・固定ページは images/og-default.jpg）。twitter:card があるページには twitter:image も追加。noindex の tools.html・post-513・mypage・404 と Google 確認用ファイルは対象外 ②存在しない images/og-blog.png を参照していた旧ブログ24本ほか（計51ファイル）を images/og-blog.jpg（新規）に、blog-lifeplan-diff の誤ったパスを images/og-lifeplan-diff.jpg（新規）に修正。サイト内の画像URLの参照切れはゼロ ③kakei-diagnosis の装飾アイコン6つに alt="" ④fp-avatar.webp（1086×1448・約99KB）を44〜56pxで表示していた16ファイルを fp-avatar-small.webp に差し替え、ファーストビュー外は loading="lazy" ⑤images/fp-avatar.png（2.15MB→約240KB、600×800）、life-asset-kun.png（1.17MB→約180KB、630×630）、favicon の life-asset-kun-small.png（62KB→27KB）をファイル名を変えずに縮小・減色（見た目の差なしを確認） ⑥recruit/index.html に canonical を追加。※blog/post-513.html は既に noindex,nofollow でsitemap未登録のため変更なし |
 | 2026-12-13 | 表示速度の改善（2）: FPアイコンを画面に表示する3ページ（blog-bukka-kakeibo・recruit/・blog/asset-building-beginner/）の img を images/fp-avatar.png（1086×1448・2.15MB）から images/fp-avatar-small.webp（300×400・約18KB）に差し替え（ページ下部のものは loading="lazy"）。fp-avatar.png 本体は schema.org の logo 等で参照されるため残す。表示は変更前後をPlaywrightで比較し同一を確認 |
 | 2026-12-13 | 表示速度の改善: kakei-diagnosis.html（家計体質タイプ占い）に base64 で埋め込まれていた画像14個（うち重複6個）を images/kakei-diagnosis/ の WebP 7ファイルに分離。バナーは1254px PNG(1.8MB)→720px WebP(約90KB)、タイプ画像は200px WebP(各5〜8KB)。HTML 3.43MB→約49KB、画像込みの合計 約178KB。表示と診断結果画面の画像はPlaywrightで変更前後を比較し同一を確認。→ 同日対応済み（下の行） |
