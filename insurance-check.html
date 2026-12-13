@@ -826,7 +826,7 @@ function calcInsurance(){
       :`流動資産${asset}万円と生活防衛資金が確保されており、入院実質費用（月${nyuinTotal}万円）は高額療養費制度と合わせて対応できます。`;
     verdicts.push({name:'医療保険',badge:'noneed',need:'優先度低め',reason:assetDetail});
   }else{
-    verdicts.push({name:'医療保険',badge:'cond',need:'状況次第で要検討',reason:`入院時の実質負担 月約${nyuinTotal}万円が手取り${tedoriM}万円の${nyuinRatio}%を占めます。まず生活防衛資金（月手取り×6ヶ月＝${Math.round(tedoriM*6)}万円目安）の積立を優先することを多くのFPが推奨しています。`});
+    verdicts.push({name:'医療保険',badge:'cond',need:'状況次第で要検討',reason:`入院時の実質負担 月約${nyuinTotal}万円が手取り${tedoriM}万円の${nyuinRatio}%を占めます。まず生活防衛資金（月手取り×6ヶ月＝${Math.round(tedoriM*6)}万円目安）の積立を優先することを多くの推奨しています。`});
   }
   const cancerBadge=(cancer==='high'||health==='bad')?'cond':'noneed';
   const cancerNeed=(cancer==='high'||health==='bad')?'要確認':'優先度低め';
