@@ -326,6 +326,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .rm-amount{font-family:'DM Mono',monospace;font-weight:500;color:var(--green);font-size:14px}
 
 .disclaimer{background:#fffbeb;border-left:3px solid #f5d28a;border-radius:0 8px 8px 0;padding:12px 15px;font-size:11px;color:#856404;margin-top:20px;line-height:1.8}
+.gauge-row>*{min-width:0}
+@media(max-width:600px){.gauge-row{grid-template-columns:1fr!important;gap:8px!important}}
 </style>
 <script src="/js/cookie-consent.js"></script>
 <script src="/js/sim-tracker.js"></script>
@@ -498,7 +500,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
     <!-- 家計ヘルススコア -->
     <div class="card">
       <div class="card-title">家計ヘルススコア</div>
-      <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
+      <div class="gauge-row" style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
         <div class="gauge-wrap">
           <svg class="gauge-svg" viewBox="0 0 200 115">
             <path d="M20,105 A90,90 0 0,1 180,105" fill="none" stroke="#e5e7eb" stroke-width="18" stroke-linecap="round"/>
@@ -633,7 +635,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       <div class="card-title">よくある疑問（FPが回答）</div>
       <div class="accordion">
         <div class="accordion-head" onclick="toggleAcc(this)">共同口座って必須ですか？どの銀行がいいですか？<span class="accordion-arrow">▼</span></div>
-        <div class="accordion-body">必須ではありませんが、共同口座があると「見える化」できるため離婚リスクも低下するというデータがあります。振込手数料無料・アプリで残高共有できるネット銀行が使いやすい選択肢の一つです（住信SBIネット銀行・楽天銀行などが例として挙げられます）。2人でアプリを共有してください。</div>
+        <div class="accordion-body">必須ではありませんが、共同口座があると「見える化」できるため離婚リスクも低下するというデータがあります。振込手数料がかからず、アプリで残高を共有できるネット銀行が使いやすい選択肢の一つです（サービス内容は各社で異なります）。2人でアプリを共有してください。</div>
       </div>
       <div class="accordion">
         <div class="accordion-head" onclick="toggleAcc(this)">お小遣いは毎月いくらが適切ですか？<span class="accordion-arrow">▼</span></div>
@@ -741,7 +743,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
       <div class="card-title">💡 iDeCo節税シミュレーション（会社員・月2.3万円満額）</div>
       <div class="ideco-grid" id="ideco-grid"></div>
       <div style="margin-top:14px;background:var(--blue-pale);border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.8">
-        <strong>iDeCoの始め方：</strong> iDeCo対応のネット証券で口座開設（無料）→ 勤務先に「事業主証明書」を発行依頼 → 掛金設定 → 低コストインデックスファンドで積立設定。節税効果は毎年の確定申告 or 年末調整で自動還付されます。
+        <strong>iDeCoの始め方：</strong> iDeCo対応のネット証券で口座開設 → 勤務先に「事業主証明書」を発行依頼 → 掛金設定 → 低コストインデックスファンドで積立設定。節税効果は毎年の確定申告 or 年末調整で自動還付されます。
       </div>
     </div>
 
@@ -895,7 +897,7 @@ function update(){
       {cls:'warn-step',txt:'保険料を見直す（特に若い夫婦は掛け捨て+医療保険で月1.5万以内が目安）'},
       {cls:'warn-step',txt:'通信費を格安SIMに変更（2人で月1〜2万の節約が可能）'},
       {cls:'warn-step',txt:'NISAで月'+Math.min(3,Math.floor(saving))+'万円の自動積立を今月中に設定'},
-      {cls:'warn-step',txt:'食費・娯楽費の予算を決めて家計アプリ（マネーフォワードME）で管理'},
+      {cls:'warn-step',txt:'食費・娯楽費の予算を決めて家計簿アプリで管理'},
     ];
   } else if(savingRate<20){
     dc='caution';di='📈';dt='貯蓄率'+savingRate.toFixed(1)+'% — あと'+Math.round(20-savingRate)+'%の改善でFP合格水準';
@@ -921,7 +923,7 @@ function update(){
     steps=[
       {cls:'',txt:'夫婦でNISAをフル活用（年間最大240万円の非課税投資が可能）'},
       {cls:'',txt:'iDeCo（月2.3万×2人=年55.2万）で節税しながら老後資産を形成'},
-      {cls:'',txt:'余剰資金は特定口座のインデックスファンドへ（オルカン・SP500）'},
+      {cls:'',txt:'余剰資金は特定口座のインデックスファンドへ（全世界株式・米国株式などのインデックス投信）'},
       {cls:'',txt:'3〜5年後に住宅購入を考えるなら頭金の目標金額と期間を設定する'},
     ];
   }
@@ -1039,24 +1041,24 @@ function update(){
     {cls:'qtr',label:'🔵 3ヶ月以内にやること',actions:[]},
   ];
   if(saving<0){
-    phases[0].actions.push({title:'赤字の原因費目を特定する',body:'スマホに「マネーフォワードME」をインストールし、銀行・カードを連携。先月の支出を費目別に確認する。',service:'→ マネーフォワードME（無料）'});
+    phases[0].actions.push({title:'赤字の原因費目を特定する',body:'家計簿アプリに銀行口座・カードを連携し、先月の支出を費目別に確認する。',service:'→ 口座・カードと連携できる家計簿アプリ（各社）'});
     phases[0].actions.push({title:'全サブスクリプションをリストアップ',body:'Netflixや動画配信・音楽・アプリ課金を全て書き出し、2人で使っていないものを即解約。月1,000円×5個=年6万円の節約。',service:'→ スマホの「サブスク管理」設定から確認'});
-    phases[1].actions.push({title:'保険証券を全部引き出して確認',body:'特に掛け捨てでない保険・医療保険が高額なケースが多い。「ほけんの窓口」で適正額を確認するか、専門家に確認を。',service:'→ ほけんの窓口（全国店舗）'});
+    phases[1].actions.push({title:'保険証券を全部引き出して確認',body:'特に掛け捨てでない保険・医療保険が高額なケースが多い。保障内容と保険料を一覧にし、遺族年金などの公的保障を差し引いて必要な保障額を確認する。',service:'→ 当サイトの保険チェックで必要保障額の目安を確認'});
   } else if(savingRate<15){
-    phases[0].actions.push({title:'先取り貯蓄の自動振替を今日設定',body:'ネットバンクにログインし、給料日翌日に貯蓄口座へ'+fmtMan(Math.max(1,Math.floor(saving*0.8)))+'の自動振替を設定。「余ったら貯める」はゼロになりがち。',service:'→ ネット銀行の自動振替機能を活用（各社・設定無料）'});
-    phases[1].actions.push({title:'通信費を格安SIMに変更',body:'大手キャリアから格安SIM（IIJmio・povo・mineoなど）に変えると2人で月1〜2万節約できる。手続きは30分。',service:'→ 格安SIM各社で比較検討（IIJmio・povo・mineoなど料金は変動します）'});
+    phases[0].actions.push({title:'先取り貯蓄の自動振替を今日設定',body:'ネットバンクにログインし、給料日翌日に貯蓄口座へ'+fmtMan(Math.max(1,Math.floor(saving*0.8)))+'の自動振替を設定。「余ったら貯める」はゼロになりがち。',service:'→ ネット銀行の自動振替機能を活用（各社）'});
+    phases[1].actions.push({title:'通信費を格安SIMに変更',body:'大手キャリアから格安SIMに変えると2人で月1〜2万節約できる。手続きは30分。',service:'→ 格安SIM各社で比較検討（料金・通信品質は各社で異なります）'});
   } else {
-    phases[0].actions.push({title:'NISA口座でつみたて設定を今月中に',body:'NISA対応のネット証券でNISA口座を開設（約10分）し、低コストの全世界株式インデックスファンドで月'+Math.max(1,Math.min(10,Math.floor(saving*0.7)))+'万円の自動積立を設定する。',service:'→ NISA対応ネット証券（各社・口座開設無料）'});
+    phases[0].actions.push({title:'NISA口座でつみたて設定を今月中に',body:'NISA対応のネット証券でNISA口座を開設（約10分）し、低コストの全世界株式インデックスファンドで月'+Math.max(1,Math.min(10,Math.floor(saving*0.7)))+'万円の自動積立を設定する。',service:'→ NISA対応ネット証券（各社）'});
   }
   if(rentRatio>30){
-    phases[1].actions.push({title:'住居費を収入の25%以内に下げる計画を立てる',body:'現在'+rentRatio.toFixed(0)+'%と高め。転居・家賃交渉・住宅ローンへの切り替えで月'+fmtMan(v.rent-totalIncome*0.25)+'の削減余地あり。引っ越し費用は4〜6月・9〜11月が安い。',service:'→ スーモ・ホームズで同エリア家賃相場を確認'});
+    phases[1].actions.push({title:'住居費を収入の25%以内に下げる計画を立てる',body:'現在'+rentRatio.toFixed(0)+'%と高め。転居・家賃交渉・住宅ローンへの切り替えで月'+fmtMan(v.rent-totalIncome*0.25)+'の削減余地あり。引っ越し費用は4〜6月・9〜11月が安い。',service:'→ 不動産情報サイトで同じエリアの家賃相場を確認'});
   }
-  phases[1].actions.push({title:'共同口座（生活費用）を開設',body:'住信SBIネット銀行の「目的別口座」が最適。1つの口座の中に「生活費」「旅行」「車」など用途別に最大10個の仮想口座が無料で作れる。',service:'→ 目的別口座機能のあるネット銀行（各社・手数料無料）'});
-  phases[2].actions.push({title:'家計管理アプリで全収支を見える化',body:'マネーフォワードMEで2人の銀行口座・クレカを全連携。「予算管理」機能で費目ごとの上限を設定すると自動でアラートが出る。',service:'→ マネーフォワードME プレミアム（月500円）'});
+  phases[1].actions.push({title:'共同口座（生活費用）を開設',body:'目的別口座の機能があるネット銀行なら、1つの口座の中で「生活費」「旅行」「車」など用途別にお金を分けて管理できる。',service:'→ 目的別口座機能のあるネット銀行（サービス内容は各社で異なります）'});
+  phases[2].actions.push({title:'家計管理アプリで全収支を見える化',body:'家計簿アプリで2人の銀行口座・クレジットカードを連携。「予算管理」機能で費目ごとの上限を設定すると自動でアラートが出る。',service:'→ 夫婦で共有できる家計簿アプリ（有料プランの有無は各社で異なります）'});
   phases[2].actions.push({title:'iDeCoの資料請求（節税を今すぐ開始）',body:'会社員は月2.3万円まで全額所得控除。会社員1人あたり年間節税額'+fmtMan(Math.round(23000*12*idecoRate(v.hIncome*12+v.hBonus)/10000))+'円ほど（所得税＋住民税）。開設に2〜3ヶ月かかるので今すぐ申し込む。',service:'→ iDeCo対応ネット証券（加入手数料・口座管理料は各社ご確認ください）'});
   phases[3].actions.push({title:'生活防衛資金'+fmtMan(Math.round(totalIncome*6))+'を専用口座に積立',body:'月収の6ヶ月分を「絶対に使わない口座」に確保。目標額は'+fmtMan(Math.round(totalIncome*6))+'。達成後は全額NISA・iDeCoへ。',service:'→ 金利の高いネット銀行普通預金を活用（各社金利は変動します）'});
   if(savingRate>=20){
-    phases[3].actions.push({title:'資産配分（アセットアロケーション）を決める',body:'NISA（オルカン）＋iDeCo（外国株インデックス）＋現金（生活防衛資金）の3層で構成。株式比率＝100－年齢が目安。現在年齢ベースで株式'+Math.max(50,100-35)+'%が標準。',service:'→ 投信比較サイト「投信まとめ」で信託報酬を確認'});
+    phases[3].actions.push({title:'資産配分（アセットアロケーション）を決める',body:'NISA（全世界株式などのインデックス投信）＋iDeCo（外国株インデックス）＋現金（生活防衛資金）の3層で構成。株式比率＝100－年齢が目安。現在年齢ベースで株式'+Math.max(50,100-35)+'%が標準。',service:'→ 投資信託の目論見書で信託報酬（保有中にかかるコスト）を確認'});
   }
   var tlEl=document.getElementById('timeline-actions');
   if(tlEl)tlEl.innerHTML=phases.map(function(p,i){
@@ -1174,7 +1176,7 @@ function renderMethod(){
         '<div class="cons-box"><strong>✗ デメリット</strong>お互いの支出が全て見える<br>プライバシーが少ない<br>信頼関係が前提条件になる<br>個人の自由支出の確保が必要</div>'+
       '</div>'+
       '<div class="style-steps"><div class="style-steps-title">▶ 今すぐやること（5ステップ）</div>'+
-        '<div class="style-step-row"><div class="step-dot">1</div>夫婦共同名義のネット銀行口座を開設（住信SBI・楽天）</div>'+
+        '<div class="style-step-row"><div class="step-dot">1</div>夫婦共同名義のネット銀行口座を開設</div>'+
         '<div class="style-step-row"><div class="step-dot">2</div>給料日翌日にAが'+fmtMan(hM)+'、Bが'+fmtMan(wM)+'を自動振替設定</div>'+
         '<div class="style-step-row"><div class="step-dot">3</div>固定費（家賃・光熱費・通信費）は全て共同口座から引き落としに変更</div>'+
         '<div class="style-step-row"><div class="step-dot">4</div>Aに'+fmtMan(hPocket)+'、Bに'+fmtMan(wPocket)+'のお小遣いを別口座に月1回移送</div>'+
@@ -1268,7 +1270,7 @@ function renderMethod(){
         '<div class="style-step-row"><div class="step-dot">2</div>共同貯蓄口座を開設し、AとBがそれぞれ月'+fmtMan(Math.round((hSurplus+wSurplus)*0.25))+'を自動積立</div>'+
         '<div class="style-step-row"><div class="step-dot">3</div>年1回、担当費目の見直し（物価上昇で担当の負担が変化するため）</div>'+
         '<div class="style-step-row"><div class="step-dot">4</div>育休時の担当変更ルールを事前に決めておく</div>'+
-        '<div class="style-step-row"><div class="step-dot">5</div>家計アプリで全体収支を月1回確認（マネーフォワードMEの共有機能）</div>'+
+        '<div class="style-step-row"><div class="step-dot">5</div>家計アプリで全体収支を月1回確認（共有機能のある家計簿アプリ）</div>'+
       '</div>'+
     '</div>';
   }
@@ -1408,7 +1410,7 @@ function updateGoal(){
       '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">30年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p30/10000))+'</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base30)+'</div></div>'+
     '</div>'+
     '<div style="font-size:12px;color:var(--ink2)">運用益（20年）：<strong style="color:var(--green)">約'+fmtMan(Math.round((p20-base20*10000)/10000))+'円が非課税</strong>。課税口座なら約20%の税金がかかるところNISAでは0円。'+
-    '月'+nisaMonthly+'万円を今すぐオルカン（eMAXIS Slim 全世界株式）等の低コストインデックスファンドで自動積立設定してください。</div>'+
+    '月'+nisaMonthly+'万円を、全世界株式などの低コストのインデックス投信で自動積立にする方法があります。商品の選び方は信託報酬（保有コスト）と分散の度合いを確認して決めます。</div>'+
   '</div></div>';
 
   document.getElementById('goal-result').innerHTML=html;
