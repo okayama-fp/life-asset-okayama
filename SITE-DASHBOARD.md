@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-14（スマホ横はみ出し・夫婦シミュレーターの文言修正後） ｜ 状態: 🟢 site-check.py 問題ゼロ（134ファイル）**
+**最終チェック: 2026-12-14（シミュレーターのXシェアボタン追加後） ｜ 状態: 🟢 site-check.py 問題ゼロ（134ファイル）**
 
 ---
 
@@ -43,6 +43,7 @@
 
 | 優先度 | 項目 | 理由 |
 |--------|------|------|
+| 2026-12-14 | 拡散の導線: シミュレーター15ページの関連記事の上に「結果をXでシェアする」ボタンを追加（x.com/intent/tweet、ページごとの定型文＋URL）。入力した金額などの個人の数字はシェア文に含めない（画面にも明記）。couples-sim のみ家計ヘルススコアの評価（A〜E）を文に入れる。kakei-diagnosis（タイプ名入り）と loan-check は既存のシェア機能を維持。**次の候補**: サイトからXアカウント・noteへの導線（アカウント確認待ち）、再訪の仕組み（制度改正のお知らせ登録）、Search Console・GAの実データでの優先順位づけ（画面共有待ち） |
 | 2026-12-14 | スマホ表示とシミュレーター文言の修正: ①asset-sim・prepayment-sim の .tool-grid の子要素に min-width:0 を指定し、390px幅での横はみ出し（394px・442px）を解消（繰り上げ返済の比較表は従来どおり枠内で横スクロール） ②couples-sim の家計ヘルススコア（ゲージ＋コメント）を600px以下で縦並びにし、横はみ出し（473px）を解消 ③couples-sim の行動プラン等から特定の銀行・家計簿アプリ・保険ショップ・不動産サイト・格安SIM・投資信託の名前と「無料」を外し、機能ベースの一般的な表現に変更。「今すぐ特定ファンドで自動積立設定してください」という投資助言に近い文を、商品の選び方の観点を示す中立的な文に変更 |
 | 2026-12-13 | 導線の改善: シミュレーター16ページに「この結果に関連する記事」（各3本・既存記事）を追加。13ページはシミュレーター直後（解説・FAQの前）、couples-sim は免責欄の前、lifeplan はフッター前、rent-vs-buy は結果エリアの後。あわせて couples-sim.html の不具合2件を修正: ①idecoRate が updateGoal の中で定義されていてアクションプラン側から呼べず「idecoRate is not defined」で途中停止していた（iDeCoの行動プランが出なかった）→共通の位置へ移動 ②fmtMan()（「万」付きで返す）の後ろにさらに「万」「万円」を付けていた28か所で「20万万」などと表示→修正。→ 2026-12-14 対応済み（下の行） |
 | 2026-12-13 | OGP・画像の整備（サイト全体チェックの指摘への対応）: ①og:image が無かった53ページに追加（ブログ記事27本は記事ごとのOGP画像 images/og-*.jpg を新規作成、シミュレーター・固定ページは images/og-default.jpg）。twitter:card があるページには twitter:image も追加。noindex の tools.html・post-513・mypage・404 と Google 確認用ファイルは対象外 ②存在しない images/og-blog.png を参照していた旧ブログ24本ほか（計51ファイル）を images/og-blog.jpg（新規）に、blog-lifeplan-diff の誤ったパスを images/og-lifeplan-diff.jpg（新規）に修正。サイト内の画像URLの参照切れはゼロ ③kakei-diagnosis の装飾アイコン6つに alt="" ④fp-avatar.webp（1086×1448・約99KB）を44〜56pxで表示していた16ファイルを fp-avatar-small.webp に差し替え、ファーストビュー外は loading="lazy" ⑤images/fp-avatar.png（2.15MB→約240KB、600×800）、life-asset-kun.png（1.17MB→約180KB、630×630）、favicon の life-asset-kun-small.png（62KB→27KB）をファイル名を変えずに縮小・減色（見た目の差なしを確認） ⑥recruit/index.html に canonical を追加。※blog/post-513.html は既に noindex,nofollow でsitemap未登録のため変更なし |
