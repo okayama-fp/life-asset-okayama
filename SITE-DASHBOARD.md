@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-13（kakei-diagnosis.html の軽量化後） ｜ 状態: 🟢 site-check.py 問題ゼロ（130ファイル）**
+**最終チェック: 2026-12-13（kakei-diagnosis.html・FPアイコンの軽量化後） ｜ 状態: 🟢 site-check.py 問題ゼロ（130ファイル）**
 
 ---
 
@@ -43,7 +43,8 @@
 
 | 優先度 | 項目 | 理由 |
 |--------|------|------|
-| 2026-12-13 | 表示速度の改善: kakei-diagnosis.html（家計体質タイプ占い）に base64 で埋め込まれていた画像14個（うち重複6個）を images/kakei-diagnosis/ の WebP 7ファイルに分離。バナーは1254px PNG(1.8MB)→720px WebP(約90KB)、タイプ画像は200px WebP(各5〜8KB)。HTML 3.43MB→約49KB、画像込みの合計 約178KB。表示と診断結果画面の画像はPlaywrightで変更前後を比較し同一を確認。**次の候補**: images/fp-avatar.png（2.15MB）を56px表示している3ページ（blog-bukka-kakeibo・recruit/・blog/asset-building-beginner/）を小さい画像に差し替え |
+| 2026-12-13 | 表示速度の改善（2）: FPアイコンを画面に表示する3ページ（blog-bukka-kakeibo・recruit/・blog/asset-building-beginner/）の img を images/fp-avatar.png（1086×1448・2.15MB）から images/fp-avatar-small.webp（300×400・約18KB）に差し替え（ページ下部のものは loading="lazy"）。fp-avatar.png 本体は schema.org の logo 等で参照されるため残す。表示は変更前後をPlaywrightで比較し同一を確認 |
+| 2026-12-13 | 表示速度の改善: kakei-diagnosis.html（家計体質タイプ占い）に base64 で埋め込まれていた画像14個（うち重複6個）を images/kakei-diagnosis/ の WebP 7ファイルに分離。バナーは1254px PNG(1.8MB)→720px WebP(約90KB)、タイプ画像は200px WebP(各5〜8KB)。HTML 3.43MB→約49KB、画像込みの合計 約178KB。表示と診断結果画面の画像はPlaywrightで変更前後を比較し同一を確認。→ 同日対応済み（下の行） |
 | 2026-12-12 | 体験記事4本を追加（体験記事のルール適用）: blog-kodomo-nisa-3nin・blog-hendou-kinri-agatta・blog-buai-kyuyo-kakei・blog-hikari-nashi-tsushinhi。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-12 | 内部リンク強化: 記事どうしの関連度を計算し、31記事に「あわせて読みたい」（計60リンク）を追加。他記事へのリンクが無い記事5→0本、どこからもリンクされない記事6→0本。sitemap.xml の lastmod を更新ページ87件で 2026-12-12 に。**次の候補**: 同じテーマの重複記事の統合（変動vs固定: post-542/552、iDeCo改正: blog-ideco-kaisei-2027/post-550、繰上返済: post-459/537/539/545、ふるさと納税4本、年収の壁: blog-nenshu-kabe/post-549）。post-549 は2026年改正（106万円の壁撤廃・178万円）に未対応の可能性 |
 | 2026-12-12 | 禁止ワードの一掃: 「相談」「無料」「岡山」「FP情報サイト」を約80ページで言い換え・削除（営業的なCTAボックス2つはシミュレーター導線に置換）。公的窓口（#9110・188・労働局等）と手数料などの事実は残した。site-check.py に文脈つき検出を追加。CLAUDE.md の古い一覧・ブランチ表を整理 |
