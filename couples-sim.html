@@ -885,7 +885,7 @@ function update(){
     steps=[
       {cls:'danger-step',txt:'住居費が高い場合（収入の30%超）→ 転居・家賃交渉を最優先で検討'},
       {cls:'danger-step',txt:'使っていないサブスク・保険を全てリストアップして解約・見直し'},
-      {cls:'danger-step',txt:'食費を週単位で予算管理（週'+fmtMan((v.food*10000/4/10000).toFixed(1))+'万円が目安）'},
+      {cls:'danger-step',txt:'食費を週単位で予算管理（週'+fmtMan((v.food*10000/4/10000).toFixed(1))+'円が目安）'},
       {cls:'danger-step',txt:'3ヶ月以内に黒字転換できなければ市区町村の家計相談窓口に相談'},
     ];
   } else if(savingRate<10){
@@ -938,14 +938,14 @@ function update(){
   var foodOk=foodRatio<=15;
   checks.push({ok:foodOk,warn:!foodOk&&foodRatio>20,icon:foodOk?'✅':'🍽️',
     title:'食費比率：'+foodRatio.toFixed(0)+'%（目安15%以内）',
-    body:foodOk?'食費は適正範囲内です。':'食費が月'+fmtMan(v.food)+'と高めです。外食費を週1回減らすだけで月1〜2万節約できます。週単位の食費予算（週'+fmtMan((v.food/4).toFixed(1))+'万）を設定してください。'});
+    body:foodOk?'食費は適正範囲内です。':'食費が月'+fmtMan(v.food)+'と高めです。外食費を週1回減らすだけで月1〜2万節約できます。週単位の食費予算（週'+fmtMan((v.food/4).toFixed(1))+'）を設定してください。'});
   var saveOk=savingRate>=20;
   checks.push({ok:saveOk,warn:!saveOk&&savingRate>=10,icon:saveOk?'✅':'💰',
     title:'貯蓄率：'+savingRate.toFixed(1)+'%（目標20〜30%）',
     body:saveOk?'貯蓄率は理想水準です。この調子を維持してください。':'貯蓄率が'+savingRate.toFixed(1)+'%です。目標の20%には月'+fmtMan(Math.max(0,totalIncome*0.2-saving))+'の支出削減か収入増が必要です。'});
   checks.push({ok:true,warn:false,icon:'🏦',
     title:'先取り貯蓄：給料日翌日に共同口座へ自動振替を設定',
-    body:'「余ったら貯める」ではなく「先に貯める」が最大のコツ。銀行の自動振替サービスで給料日翌日に貯蓄口座へ'+fmtMan(Math.max(1,Math.floor(saving*0.8)))+'万円を自動送金する設定をしてください。'});
+    body:'「余ったら貯める」ではなく「先に貯める」が最大のコツ。銀行の自動振替サービスで給料日翌日に貯蓄口座へ'+fmtMan(Math.max(1,Math.floor(saving*0.8)))+'円を自動送金する設定をしてください。'});
   if(v.wIncome>0){
     var diffRatio=Math.abs(incomeRatio-1);
     checks.push({ok:diffRatio<0.5,warn:diffRatio>=0.5&&diffRatio<1,icon:diffRatio<0.5?'✅':'⚖️',
@@ -1053,7 +1053,7 @@ function update(){
   }
   phases[1].actions.push({title:'共同口座（生活費用）を開設',body:'住信SBIネット銀行の「目的別口座」が最適。1つの口座の中に「生活費」「旅行」「車」など用途別に最大10個の仮想口座が無料で作れる。',service:'→ 目的別口座機能のあるネット銀行（各社・手数料無料）'});
   phases[2].actions.push({title:'家計管理アプリで全収支を見える化',body:'マネーフォワードMEで2人の銀行口座・クレカを全連携。「予算管理」機能で費目ごとの上限を設定すると自動でアラートが出る。',service:'→ マネーフォワードME プレミアム（月500円）'});
-  phases[2].actions.push({title:'iDeCoの資料請求（節税を今すぐ開始）',body:'会社員は月2.3万円まで全額所得控除。会社員1人あたり年間節税額'+fmtMan(Math.round(23000*12*idecoRate(v.hIncome*12+v.hBonus)/10000))+'万円ほど（所得税＋住民税）。開設に2〜3ヶ月かかるので今すぐ申し込む。',service:'→ iDeCo対応ネット証券（加入手数料・口座管理料は各社ご確認ください）'});
+  phases[2].actions.push({title:'iDeCoの資料請求（節税を今すぐ開始）',body:'会社員は月2.3万円まで全額所得控除。会社員1人あたり年間節税額'+fmtMan(Math.round(23000*12*idecoRate(v.hIncome*12+v.hBonus)/10000))+'円ほど（所得税＋住民税）。開設に2〜3ヶ月かかるので今すぐ申し込む。',service:'→ iDeCo対応ネット証券（加入手数料・口座管理料は各社ご確認ください）'});
   phases[3].actions.push({title:'生活防衛資金'+fmtMan(Math.round(totalIncome*6))+'を専用口座に積立',body:'月収の6ヶ月分を「絶対に使わない口座」に確保。目標額は'+fmtMan(Math.round(totalIncome*6))+'。達成後は全額NISA・iDeCoへ。',service:'→ 金利の高いネット銀行普通預金を活用（各社金利は変動します）'});
   if(savingRate>=20){
     phases[3].actions.push({title:'資産配分（アセットアロケーション）を決める',body:'NISA（オルカン）＋iDeCo（外国株インデックス）＋現金（生活防衛資金）の3層で構成。株式比率＝100－年齢が目安。現在年齢ベースで株式'+Math.max(50,100-35)+'%が標準。',service:'→ 投信比較サイト「投信まとめ」で信託報酬を確認'});
@@ -1084,6 +1084,16 @@ function update(){
     '<div class="potential-row"><span>固定費 <strong>10%削減</strong></span><span style="font-size:12px;color:var(--gray)">月 '+fmtMan(pot10)+'の削減</span><span class="potential-change">貯蓄率 '+sr10.toFixed(1)+'% → NISA月'+nisa10+'万可能</span></div>'+
     '<div class="potential-row"><span>固定費 <strong>20%削減</strong></span><span style="font-size:12px;color:var(--gray)">月 '+fmtMan(pot20)+'の削減</span><span class="potential-change">貯蓄率 '+sr20.toFixed(1)+'% → NISA月'+nisa20+'万可能</span></div>'+
     '<div style="margin-top:12px;background:var(--yellow-pale);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.7">💡 <strong>固定費削減の優先順位：</strong>①通信費（格安SIM：月1〜2万削減）→ ②保険見直し（過剰な生命保険：月0.5〜3万）→ ③住居費（転居・交渉：最大効果）</div>';
+}
+
+// iDeCo節税効果の限界税率（所得税＋住民税10%）。アクションプランと目標試算の両方で使う
+function idecoRate(annualMan){
+  // 課税所得＝額面−給与所得控除−社会保険料(15%)−基礎控除58万（万円）
+  var a=annualMan;
+  var salDed=a<=190?65:a<=360?a*0.3+8:a<=660?a*0.2+44:a<=850?a*0.1+110:195;
+  var taxable=Math.max(0,a-salDed-a*0.15-58);
+  var it=taxable<195?0.05:taxable<330?0.10:taxable<695?0.20:taxable<900?0.23:0.33;
+  return it+0.10; // ＋住民税10%
 }
 
 function selectMethod(name,btn){
@@ -1393,11 +1403,11 @@ function updateGoal(){
   html+='<div style="margin-top:20px;padding:20px;background:linear-gradient(135deg,var(--green-pale),#f0faf4);border-radius:12px;border:1.5px solid var(--green-mid)">'+
     '<div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px">📈 NISA積立シミュレーション（月'+nisaMonthly+'万円・年利5%・非課税複利）</div>'+
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">'+
-      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">10年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p10/10000))+'万</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base10)+'万</div></div>'+
-      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">20年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p20/10000))+'万</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base20)+'万</div></div>'+
-      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">30年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p30/10000))+'万</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base30)+'万</div></div>'+
+      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">10年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p10/10000))+'</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base10)+'</div></div>'+
+      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">20年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p20/10000))+'</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base20)+'</div></div>'+
+      '<div style="background:rgba(255,255,255,.8);border-radius:8px;padding:12px;text-align:center"><div style="font-size:11px;color:var(--gray);margin-bottom:4px">30年後</div><div style="font-family:\'DM Mono\',monospace;font-size:17px;font-weight:500;color:var(--green)">'+fmtMan(Math.round(p30/10000))+'</div><div style="font-size:10px;color:var(--gray)">元本'+fmtMan(base30)+'</div></div>'+
     '</div>'+
-    '<div style="font-size:12px;color:var(--ink2)">運用益（20年）：<strong style="color:var(--green)">約'+fmtMan(Math.round((p20-base20*10000)/10000))+'万円が非課税</strong>。課税口座なら約20%の税金がかかるところNISAでは0円。'+
+    '<div style="font-size:12px;color:var(--ink2)">運用益（20年）：<strong style="color:var(--green)">約'+fmtMan(Math.round((p20-base20*10000)/10000))+'円が非課税</strong>。課税口座なら約20%の税金がかかるところNISAでは0円。'+
     '月'+nisaMonthly+'万円を今すぐオルカン（eMAXIS Slim 全世界株式）等の低コストインデックスファンドで自動積立設定してください。</div>'+
   '</div></div>';
 
@@ -1424,7 +1434,7 @@ function updateGoal(){
   var fireEl=document.getElementById('fire-grid');
   if(fireEl)fireEl.innerHTML=fireHtml;
   var fcEl=document.getElementById('fire-comment');
-  if(fcEl)fcEl.innerHTML='FIRE必要資産額：<strong>'+fmtMan(fireTarget万)+'万円</strong>（現在の月支出'+fmtMan(totalExp)+'×12÷4%ルール）。月の積立'+fmtMan(monthlySaving+nisaMonthly)+'を継続することが鍵です。FIREを目指さない場合でも、この計算は老後資金の目安になります。';
+  if(fcEl)fcEl.innerHTML='FIRE必要資産額：<strong>'+fmtMan(fireTarget万)+'円</strong>（現在の月支出'+fmtMan(totalExp)+'×12÷4%ルール）。月の積立'+fmtMan(monthlySaving+nisaMonthly)+'を継続することが鍵です。FIREを目指さない場合でも、この計算は老後資金の目安になります。';
 
   // ── 老後資金ギャップ ──
   var retireLivingCost=totalExp*0.7; // 老後は現役の70%が目安
@@ -1450,8 +1460,8 @@ function updateGoal(){
   if(grEl){
     var ok2=totalAtRetire>=retireTotal;
     grEl.innerHTML='<div class="gap-result '+(ok2?'ok':'ng')+'">'+
-      '<strong>30年間の老後資金不足額（推定）：'+fmtMan(Math.round(retireTotal))+'万円</strong><br>'+
-      '現在の積立で老後に準備できる額（推定）：'+fmtMan(Math.round(totalAtRetire))+'万円<br>'+
+      '<strong>30年間の老後資金不足額（推定）：'+fmtMan(Math.round(retireTotal))+'円</strong><br>'+
+      '現在の積立で老後に準備できる額（推定）：'+fmtMan(Math.round(totalAtRetire))+'円<br>'+
       (ok2?
         '✅ 現状の積立を継続すれば老後資金は足りる見込みです。余裕分はFIRE・住宅・教育費に充てることを検討してください。':
         '⚠️ 月'+fmtMan(Math.round((retireTotal-totalAtRetire)/360))+'の追加積立が必要です。iDeCo満額＋NISAの増額で対応できます。ねんきんネットで正確な年金見込み額を確認してください。')+
@@ -1460,14 +1470,6 @@ function updateGoal(){
 
   // ── iDeCo節税効果（個人年収ベースの限界税率＋住民税10%）──
   // 課税所得の概算＝額面×0.7（給与所得控除・社会保険料・基礎控除を差し引いた目安）
-  function idecoRate(annualMan){
-    // 課税所得＝額面−給与所得控除−社会保険料(15%)−基礎控除58万（万円）
-    var a=annualMan;
-    var salDed=a<=190?65:a<=360?a*0.3+8:a<=660?a*0.2+44:a<=850?a*0.1+110:195;
-    var taxable=Math.max(0,a-salDed-a*0.15-58);
-    var it=taxable<195?0.05:taxable<330?0.10:taxable<695?0.20:taxable<900?0.23:0.33;
-    return it+0.10; // ＋住民税10%
-  }
   var hAnnual=v.hIncome*12+v.hBonus, wAnnual=v.wIncome*12+v.wBonus;
   var idecoAnnual=23000*12;
   var hIdecoTax=Math.round(idecoAnnual*idecoRate(hAnnual)/10000);
@@ -1480,10 +1482,10 @@ function updateGoal(){
   var idecoFV=Math.round((idecoAnnual*(Math.pow(1+0.05/12,360)-1)/(0.05/12))/10000);
   var idecoEl=document.getElementById('ideco-grid');
   if(idecoEl)idecoEl.innerHTML=
-    '<div class="ideco-box"><div class="ideco-label">年間節税額（2人）</div><div class="ideco-num">約'+fmtMan(idecoTaxBoth)+'万円</div><div style="font-size:11px;color:var(--gray)">所得税＋住民税の実効税率で試算</div></div>'+
-    '<div class="ideco-box"><div class="ideco-label">30年間の節税総額（2人）</div><div class="ideco-num">約'+fmtMan(idecoTax30)+'万円</div><div style="font-size:11px;color:var(--gray)">この分が追加資産に</div></div>'+
-    '<div class="ideco-box"><div class="ideco-label">30年後の運用資産（1人）</div><div class="ideco-num">約'+fmtMan(idecoFV)+'万円</div><div style="font-size:11px;color:var(--gray)">元本'+fmtMan(idecoPrincipal)+'万 年利5%</div></div>'+
-    '<div class="ideco-box"><div class="ideco-label">実質コスト（節税考慮後）</div><div class="ideco-num">月'+fmtMan((23000-hIdecoTax*10000/12)/10000)+'万</div><div style="font-size:11px;color:var(--gray)">節税で実質負担が軽くなる</div></div>';
+    '<div class="ideco-box"><div class="ideco-label">年間節税額（2人）</div><div class="ideco-num">約'+fmtMan(idecoTaxBoth)+'円</div><div style="font-size:11px;color:var(--gray)">所得税＋住民税の実効税率で試算</div></div>'+
+    '<div class="ideco-box"><div class="ideco-label">30年間の節税総額（2人）</div><div class="ideco-num">約'+fmtMan(idecoTax30)+'円</div><div style="font-size:11px;color:var(--gray)">この分が追加資産に</div></div>'+
+    '<div class="ideco-box"><div class="ideco-label">30年後の運用資産（1人）</div><div class="ideco-num">約'+fmtMan(idecoFV)+'円</div><div style="font-size:11px;color:var(--gray)">元本'+fmtMan(idecoPrincipal)+' 年利5%</div></div>'+
+    '<div class="ideco-box"><div class="ideco-label">実質コスト（節税考慮後）</div><div class="ideco-num">月'+fmtMan((23000-hIdecoTax*10000/12)/10000)+'</div><div style="font-size:11px;color:var(--gray)">節税で実質負担が軽くなる</div></div>';
 
   // ── 資産形成ロードマップ ──
   var bonusM3=(v.hBonus+v.wBonus)/12;
@@ -1500,11 +1502,11 @@ function updateGoal(){
   var y20nisa=fv2(nisaMonthly,0.05,20);
   var rmEl=document.getElementById('roadmap');
   if(rmEl)rmEl.innerHTML=[
-    {yr:'1年後',body:'緊急資金目標：<span class="rm-amount">'+fmtMan(Math.round(target3mo))+'万円</span>（月収3ヶ月分）を確保。NISA開始 → 1年後残高：約<span class="rm-amount">'+fmtMan(Math.round(y1nisa/10000))+'万円</span>'},
-    {yr:'3年後',body:'緊急資金：<span class="rm-amount">'+fmtMan(Math.round(target6mo))+'万円</span>（月収6ヶ月分）達成。住宅頭金の積立開始・保険の本格見直し。NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y3nisa/10000))+'万円</span>'},
-    {yr:'5年後',body:'住宅購入・第1子誕生の可能性。教育費積立（月2〜3万）を開始。NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y5nisa/10000))+'万円</span>'},
-    {yr:'10年後',body:'NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y10nisa/10000))+'万円</span>（元本'+fmtMan(nisaMonthly*12*10)+'万）。iDeCo累積で節税効果が顕在化。子の教育費のピーク前に準備。'},
-    {yr:'20年後（老後まで10年）',body:'NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y20nisa/10000))+'万円</span>（元本'+fmtMan(nisaMonthly*12*20)+'万）。老後生活費を確認し取り崩し計画を立てる。年金受給開始年齢（65歳）の戦略を確定する。'},
+    {yr:'1年後',body:'緊急資金目標：<span class="rm-amount">'+fmtMan(Math.round(target3mo))+'円</span>（月収3ヶ月分）を確保。NISA開始 → 1年後残高：約<span class="rm-amount">'+fmtMan(Math.round(y1nisa/10000))+'円</span>'},
+    {yr:'3年後',body:'緊急資金：<span class="rm-amount">'+fmtMan(Math.round(target6mo))+'円</span>（月収6ヶ月分）達成。住宅頭金の積立開始・保険の本格見直し。NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y3nisa/10000))+'円</span>'},
+    {yr:'5年後',body:'住宅購入・第1子誕生の可能性。教育費積立（月2〜3万）を開始。NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y5nisa/10000))+'円</span>'},
+    {yr:'10年後',body:'NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y10nisa/10000))+'円</span>（元本'+fmtMan(nisaMonthly*12*10)+'）。iDeCo累積で節税効果が顕在化。子の教育費のピーク前に準備。'},
+    {yr:'20年後（老後まで10年）',body:'NISA残高：約<span class="rm-amount">'+fmtMan(Math.round(y20nisa/10000))+'円</span>（元本'+fmtMan(nisaMonthly*12*20)+'）。老後生活費を確認し取り崩し計画を立てる。年金受給開始年齢（65歳）の戦略を確定する。'},
   ].map(function(r){
     return '<div class="rm-item"><div class="rm-dot"></div><div class="rm-line"></div><div class="rm-year">'+r.yr+'</div><div class="rm-body">'+r.body+'</div></div>';
   }).join('');
@@ -1520,6 +1522,7 @@ function toggleAcc(h){
 update();
 </script>
 
+<section class="rel-articles" aria-label="この結果に関連する記事" style="max-width:920px;margin:0 auto 32px;padding:0 20px;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif"><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #1a7a4a;border-radius:0 12px 12px 0;padding:18px 22px 8px"><div style="font-size:13px;font-weight:700;color:#1a7a4a;letter-spacing:.06em;margin-bottom:4px">この結果に関連する記事</div><a href="/blog-couples-finance.html" style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dotted #cbd5e1;color:#1a3d2b;font-weight:700;font-size:14.5px;line-height:1.6;text-decoration:none"><span>結婚後の家計どう合わせる？夫婦の家計管理4つのスタイルと失敗しない方法</span><span style="color:#1a7a4a;flex-shrink:0">→</span></a><a href="/blog/post-557.html" style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dotted #cbd5e1;color:#1a3d2b;font-weight:700;font-size:14.5px;line-height:1.6;text-decoration:none"><span>夫婦でお金のケンカをしない3つのルール</span><span style="color:#1a7a4a;flex-shrink:0">→</span></a><a href="/blog-okane-kanri-3koza.html" style="display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dotted #cbd5e1;color:#1a3d2b;font-weight:700;font-size:14.5px;line-height:1.6;text-decoration:none"><span>お金が貯まる人の「お金の管理」｜口座を3つに分けて先取りで貯める</span><span style="color:#1a7a4a;flex-shrink:0">→</span></a></div></section>
 <div style="max-width:920px;margin:0 auto 20px;padding:0 20px"><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 16px;font-size:12px;color:#92400e;line-height:1.7;">⚠️ <strong>免責事項：</strong>本シミュレーターの計算結果はあくまで参考値です。投資・資産運用の個別アドバイスを提供するものではありません。最終的な判断はご自身の責任で行ってください。当サイトは金融商品取引業（投資助言業）の登録を受けておりません。</div></div>
 <footer style="text-align:center;padding:28px 16px;font-size:12px;color:#6b7280;">© 2026 ライフアセットオフィス｜<a href="privacy.html" style="color:inherit;">プライバシーポリシー</a>｜<a href="contact.html" style="color:inherit;">お問い合わせ</a></footer>
 </body>
