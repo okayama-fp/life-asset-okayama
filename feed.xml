@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>ライフアセットオフィス｜Life Asset ブログ</title>
+<title>ライフアセット｜子育て家庭のお金の話</title>
 <link>https://lifeassetoffice.net/blog/</link>
 <atom:link href="https://lifeassetoffice.net/feed.xml" rel="self" type="application/rss+xml"/>
-<description>住宅ローン・資産運用・老後資金・税金の制度など、暮らしのお金をFPが数字で解説するブログ</description>
+<description>住宅ローン・資産運用・老後資金・税金の制度など、子育て家庭のお金を数字で整理するブログ</description>
 <language>ja</language>
-<lastBuildDate>Mon, 14 Dec 2026 06:22:13 +0900</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 16:22:46 +0900</lastBuildDate>
+<item><title>月7万円の貯蓄型保険を解約して80万円損した話｜払い続けた場合と運用した場合を比較</title><link>https://lifeassetoffice.net/blog-chochiku-hoken-kaiyaku.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-chochiku-hoken-kaiyaku.html</guid><pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate><description>約500万円払って、戻ったのは約420万円。15年払い続けた場合と解約して運用した場合を同じ条件で比べました。</description></item>
 <item><title>子ども3人のこどもNISA、どう配分する？｜ジュニアNISAの出口と合わせてFPの父親が決めたこと</title><link>https://lifeassetoffice.net/blog-kodomo-nisa-3nin.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-kodomo-nisa-3nin.html</guid><pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate><description>上の子は使える年数が3年ほど、下の子は8年ほど。こどもNISAとジュニアNISAの出口を、3人分まとめて考えた実例です。</description></item>
 <item><title>変動金利が1.325%→1.625%に｜住宅ローンの返済は月いくら増える？FPの家で計算して決めたこと</title><link>https://lifeassetoffice.net/blog-hendou-kinri-agatta.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-hendou-kinri-agatta.html</guid><pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate><description>0.3%の上昇で、毎月の返済は約2,200円、利息の部分は月約4,000円増える計算でした。慌てず「動く金利」を先に決めた実例です。</description></item>
 <item><title>歩合給で手取りが月10万円ぶれる家計の整え方｜給与明細を11か月記録してわかったこと</title><link>https://lifeassetoffice.net/blog-buai-kyuyo-kakei.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-buai-kyuyo-kakei.html</guid><pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate><description>給与明細を11か月記録したら、少ない月の手取りは生活費とほぼ同じでした。収入がぶれる家計で決めた4つのルールです。</description></item>
@@ -36,6 +37,5 @@
 <item><title>iDeCo改正で拠出限度額が月6.2万円へ｜記事ごとに数字が違う理由も整理</title><link>https://lifeassetoffice.net/blog-ideco-kaisei-2027.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-ideco-kaisei-2027.html</guid><pubDate>Sun, 11 Oct 2026 09:00:00 +0900</pubDate><description>会社員は月2.3万円から6.2万円へ。ただし企業年金がある人は合算枠からの差し引きです。「2.6万円」説や施行時期の食い違いが生じる理由まで検証しました。</description></item>
 <item><title>電気・ガス補助金が終了｜11月の請求からいくら上がるかを検針票で確かめる</title><link>https://lifeassetoffice.net/blog-denki-hojo-shuryo-202610.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-denki-hojo-shuryo-202610.html</guid><pubDate>Sun, 11 Oct 2026 09:00:00 +0900</pubDate><description>値引きは9月使用分で終了。平均値ではなく、自分の使用量から計算する方法を中心に解説します。11月は託送料金の改定も重なります。</description></item>
 <item><title>日銀が政策金利を1.25%へ利上げ｜預金とローン、家計への影響を整理</title><link>https://lifeassetoffice.net/blog-nichigin-riage-202609.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-nichigin-riage-202609.html</guid><pubDate>Wed, 23 Sep 2026 09:00:00 +0900</pubDate><description>9月18日の会合で0.25%の追加利上げが決定。3メガバンクは普通預金金利を0.5%へ引き上げます。預金が増える側と返済が重くなる側、両方を整理しました。</description></item>
-<item><title>2026年の年末調整はここが変わる｜178万円の壁が12月にまとめて反映される理由</title><link>https://lifeassetoffice.net/blog-nenmatsu-chosei-2026.html</link><guid isPermaLink="true">https://lifeassetoffice.net/blog-nenmatsu-chosei-2026.html</guid><pubDate>Wed, 23 Sep 2026 09:00:00 +0900</pubDate><description>基礎控除は最大104万円に。ただし毎月の源泉徴収には反映されず、12月の年末調整で一括精算されます。年収別にいくら戻るかを試算しました。</description></item>
 </channel>
 </rss>
