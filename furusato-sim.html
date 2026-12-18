@@ -498,7 +498,7 @@ function calcLimit(inc, fam, hl) {
   // 住民税の課税所得（基礎控除43万・配偶者33万・扶養33万/特定45万）
   var taxableR = Math.max(0, gs - si - residentDeduction(fam));
   var shotokuwari = taxableR * 0.10;       // 住民税所得割
-  // 所得税の限界税率（2025年改正後の基礎控除・課税所得ベースで判定）
+  // 所得税の限界税率（2026年分の基礎控除・課税所得ベースで判定）
   var taxableI = Math.max(0, gs - si - incomeDeduction(fam, gs));
   var t = getTaxRate(taxableI);
   var limit = shotokuwari * 0.2 / (0.9 - t * 1.021) + 2000;
@@ -507,20 +507,18 @@ function calcLimit(inc, fam, hl) {
   return Math.round(limit / 1000) * 1000;
 }
 function personalDeduction(inc) {
-  // 2025年改正後の給与所得控除（最低65万円）
-  if (inc <= 190)   return 650000;
+  // 給与所得控除（令和8・9年分の特例: 給与220万円以下は74万円。住民税も同じ）
+  if (inc <= 220)   return 740000;
   if (inc <= 360)   return inc * 10000 * 0.3 + 80000;
   if (inc <= 660)   return inc * 10000 * 0.2 + 440000;
   if (inc <= 850)   return inc * 10000 * 0.1 + 1100000;
   return 1950000;
 }
 function basicDeduction(gs) {
-  // 2025年改正後の所得税基礎控除（2025・2026年分の上乗せ込み・合計所得で判定）
-  if (gs <= 1320000)  return 950000;
-  if (gs <= 3360000)  return 880000;
-  if (gs <= 4890000)  return 680000;
-  if (gs <= 6550000)  return 630000;
-  if (gs <= 23500000) return 580000;
+  // 所得税の基礎控除（令和8・9年分・特例の加算込み・合計所得で判定）
+  if (gs <= 4890000)  return 1040000;
+  if (gs <= 6550000)  return 670000;
+  if (gs <= 23500000) return 620000;
   return 0;
 }
 function childDed(ageKey) {
