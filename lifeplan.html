@@ -2096,20 +2096,18 @@ function calcTH(){
 
   function kyuyoKojo(g){
     const y=g*10000;
-    // 2025年改正後（最低保障65万円）
-    if(y<=1900000)return 650000;
+    // 令和8・9年分の特例（給与220万円以下は74万円）
+    if(y<=2200000)return 740000;
     if(y<=3600000)return y*0.3+80000;
     if(y<=6600000)return y*0.2+440000;
     if(y<=8500000)return y*0.1+1100000;
     return 1950000;
   }
   function kisoKojo(gs){
-    // 所得税の基礎控除（2025年改正・2025/26年分の上乗せ込み・合計所得で判定）
-    if(gs<=1320000)return 950000;
-    if(gs<=3360000)return 880000;
-    if(gs<=4890000)return 680000;
-    if(gs<=6550000)return 630000;
-    if(gs<=23500000)return 580000;
+    // 所得税の基礎控除（令和8・9年分・特例の加算込み・合計所得で判定）
+    if(gs<=4890000)return 1040000;
+    if(gs<=6550000)return 670000;
+    if(gs<=23500000)return 620000;
     return 0;
   }
   function shotokuTax(k){
@@ -2161,7 +2159,7 @@ function calcTH(){
         <span>推定手取り</span>
         <span>${Math.round(r.th/10000).toLocaleString()}万円/年（月${Math.round(r.th/12/10000)}万円）</span>
       </div>
-      ${low?'<p style="font-size:11px;color:#059669;margin-top:8px">所得税の非課税ラインは2025年分から実質160万円です（住民税は自治体基準で少額発生の場合あり）</p>':''}
+      ${low?'<p style="font-size:11px;color:#059669;margin-top:8px">所得税の非課税ラインは2026年分から178万円です（住民税は自治体基準で少額発生の場合あり）</p>':''}
       ${warn?'<p style="font-size:11px;color:#d97706;margin-top:8px">103〜130万円の範囲は社会保険の扶養ライン付近。勤め先の規模・条件を確認してください</p>':''}
       <p style="font-size:11px;color:var(--gray);margin-top:6px">※協会けんぽ・社保加入者の概算。個人差があります</p>
       <button onclick="applyTH('${id}',${Math.max(0,Math.round(r.th/10000))})" style="margin-top:10px;padding:6px 14px;font-size:12px;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700">この金額を手取り欄に反映する</button>

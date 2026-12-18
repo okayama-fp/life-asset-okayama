@@ -588,18 +588,17 @@ function marginalTax(inc) {
   // 年収（万円）→ 概算課税所得（給与所得控除・社保15%・基礎控除を差引）→ 限界税率
   var incYen = inc*10000;
   var salDed;
-  if(incYen<=1900000) salDed=650000;
+  if(incYen<=2200000) salDed=740000; // 令和8・9年分の特例（給与220万円以下は74万円）
   else if(incYen<=3600000) salDed=incYen*0.3+80000;
   else if(incYen<=6600000) salDed=incYen*0.2+440000;
   else if(incYen<=8500000) salDed=incYen*0.1+1100000;
   else salDed=1950000;
   var gs=Math.max(0,incYen-salDed);
   var basic;
-  if(gs<=1320000) basic=950000;
-  else if(gs<=3360000) basic=880000;
-  else if(gs<=4890000) basic=680000;
-  else if(gs<=6550000) basic=630000;
-  else if(gs<=23500000) basic=580000;
+  // 所得税の基礎控除（令和8・9年分・特例の加算込み）
+  if(gs<=4890000) basic=1040000;
+  else if(gs<=6550000) basic=670000;
+  else if(gs<=23500000) basic=620000;
   else basic=0;
   var taxable=Math.max(0,gs-incYen*0.15-basic);
   if(taxable<=1950000) return 0.05;

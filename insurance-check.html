@@ -562,9 +562,11 @@ canvas,svg,img{max-width:100%!important}
 <script src="/nav.js"></script>
 <script>
 // ===== 社会保険料率 =====
+// kenpo は健康保険（約4.985%）に子ども・子育て支援金（2026年4月分から0.23%の折半＝0.115%）を含む
+// koyo は2026年度の雇用保険・一般の事業の労働者負担（5/1,000）
 const SHAKAI_RATES = {
-  employee: { kenpo:0.04985, kousei:0.0915, koyo:0.006,  kaigo:0.008 },
-  civil:    { kenpo:0.04985, kousei:0.0915, koyo:0.000,  kaigo:0.008 },
+  employee: { kenpo:0.051, kousei:0.0915, koyo:0.005,  kaigo:0.008 },
+  civil:    { kenpo:0.051, kousei:0.0915, koyo:0.000,  kaigo:0.008 },
   freelance:{ kenpo:0.0,     kousei:0.0,    koyo:0.000,  kaigo:0.008 },
   part:     { kenpo:0.0,     kousei:0.0,    koyo:0.000,  kaigo:0.000 }
 };
@@ -576,19 +578,17 @@ function getHyojunHoshu(g) {
 }
 function getHyojunBonus(b){return Math.min(b,150);}
 
-function kyuyoKojoIns(annualMan){ // 給与所得控除（万円・2025年改正後: 最低65万）
-  if(annualMan<=190)return 65;
+function kyuyoKojoIns(annualMan){ // 給与所得控除（万円・令和8・9年分: 給与220万円以下は74万）
+  if(annualMan<=220)return 74;
   if(annualMan<=360)return annualMan*0.3+8;
   if(annualMan<=660)return annualMan*0.2+44;
   if(annualMan<=850)return annualMan*0.1+110;
   return 195;
 }
-function kisoKojoIns(gsMan){ // 所得税基礎控除（2025年改正・2025/26年分上乗せ込み）
-  if(gsMan<=132)return 95;
-  if(gsMan<=336)return 88;
-  if(gsMan<=489)return 68;
-  if(gsMan<=655)return 63;
-  if(gsMan<=2350)return 58;
+function kisoKojoIns(gsMan){ // 所得税基礎控除（令和8・9年分・特例の加算込み）
+  if(gsMan<=489)return 104;
+  if(gsMan<=655)return 67;
+  if(gsMan<=2350)return 62;
   return 0;
 }
 function calcShotokuZei(gm,shakaiM,dep,isSalary){
