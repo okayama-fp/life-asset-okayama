@@ -35,3 +35,10 @@ note_draft_for_email.txt
 
 # 個人用のClaude Code権限設定（コミットしない）
 .claude/settings.local.json
+
+# ── 下書き・投稿ストック・内部メモを本番に出さない（2026-12-20 追加）────
+# gh-pages は .nojekyll で全ファイルが公開されるため、下書きはリポジトリに置かない。
+# X投稿ストックなどの控えはふわ側で持つ。
+drafts/
+note-drafts/*
+!note-drafts/.gitkeep
