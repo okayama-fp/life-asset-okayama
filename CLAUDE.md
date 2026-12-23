@@ -110,7 +110,7 @@
 | メール | info@lifeassetoffice.net |
 | 公開URL | https://lifeassetoffice.net/ |
 | 旧URL | https://okayama-fp.github.io/life-asset-okayama/ |
-| リポジトリ | okayama-fp/life-asset-okayama（作業環境の remote 名 `yamakaze8000-alt/123` は同じリポジトリへのリダイレクト） |
+| リポジトリ | okayama-fp/life-asset-okayama |
 
 ---
 
