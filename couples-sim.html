@@ -1096,10 +1096,12 @@ function update(){
 
 // iDeCo節税効果の限界税率（所得税＋住民税10%）。アクションプランと目標試算の両方で使う
 function idecoRate(annualMan){
-  // 課税所得＝額面−給与所得控除−社会保険料(15%)−基礎控除58万（万円）
+  // 課税所得＝額面−給与所得控除−社会保険料(15%)−基礎控除（万円・2026年分）
   var a=annualMan;
-  var salDed=a<=190?65:a<=360?a*0.3+8:a<=660?a*0.2+44:a<=850?a*0.1+110:195;
-  var taxable=Math.max(0,a-salDed-a*0.15-58);
+  var salDed=a<=220?74:a<=360?a*0.3+8:a<=660?a*0.2+44:a<=850?a*0.1+110:195;
+  var gs=a-salDed;
+  var basic=gs<=489?104:gs<=655?67:62; // 令和8・9年分の基礎控除（特例の加算込み）
+  var taxable=Math.max(0,gs-a*0.15-basic);
   var it=taxable<195?0.05:taxable<330?0.10:taxable<695?0.20:taxable<900?0.23:0.33;
   return it+0.10; // ＋住民税10%
 }
