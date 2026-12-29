@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-27（保険の解約年齢を39歳に統一した後） ｜ 状態: 🟢 site-check.py 問題ゼロ（143ファイル）**
+**最終チェック: 2026-12-29（こどもNISAの記事の書き手の表記をそろえた後） ｜ 状態: 🟢 site-check.py 問題ゼロ（143ファイル）**
 
 ---
 
@@ -116,6 +116,7 @@
 | 2026-12-12 | ブログ記事3本追加（投資の続け方シリーズ）: blog-yaranakatta-kiroku・blog-kobetsukabu-benchmark・blog-nagasarenai-3kanri。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-02 | ブログ記事追加: blog-okane-kanri-3koza（お金が貯まる人の「お金の管理」・口座3分割と先取り）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新。バックログ: couples-sim.html のmeta descriptionの「無料」を言い換える |
 | 2026-12-02 | ブログ記事追加: blog-ai-okane-hito-ugokasu-202612（AIは「お金」で人を動かせるのか。ユーザーのドライブのエッセイをもとに、詐欺・闇バイトの実データと家計の備えを加えて記事化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
+| 2026-12-29 | blog-kodomo-nisa-3nin: 書き手の表記を「お金の専門家ではない父親」にそろえた（題名・description・OGP・本文・著者アイコン・OGP画像）。blog/index.html・feed.xml・llms.txt・sitemap.xml を同時更新。site-check 問題ゼロ |
 | 2026-11-30 | ブログ記事追加: blog-rockefeller-okane-kyoiku（ロックフェラー家の「お小遣い帳」に学ぶ子どものお金の教育。ユーザーのドライブの台本を出典確認のうえブログ化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
 | 2026-11-28 | ブログ記事追加: blog-nennai-tetsuzuki-2026（年内にやっておくお金の手続き2026・締め切りカレンダー）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
 | 2026-11-24 | ブログ記事追加: blog-denki-gas-hojo-saikai-202611（電気・ガス代の補助が12月使用分から再開）。旧記事 blog-fuyu-hojo-kentou-202610 に決定済みの追記を追加（dateModified・sitemap lastmod更新）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
