@@ -367,6 +367,33 @@ function sendComment(){
 
 
 <p style="max-width:760px;margin:0 auto 16px;padding:0 24px;font-size:10px;color:#94a3b8;">🤖 AI生成コンテンツを含みます。最新情報は各公式サイトをご確認ください。</p>
+<section class="la-video" id="video" aria-label="動画で見る">
+<style>
+.la-video{max-width:740px;margin:40px auto 32px;padding:0 16px;box-sizing:border-box;grid-column:1/-1}
+.la-video h2.la-video-h{margin:0 0 16px;padding:10px 16px;border:0;border-left:5px solid #1a7a4a;border-radius:0;background:#f0fdf4;background:linear-gradient(90deg,#dcfce7,rgba(220,252,231,0));color:#1a3d2b;font-size:1.3rem;line-height:1.5;font-weight:700;text-align:left}
+.la-video h2.la-video-h::before,.la-video h2.la-video-h::after{content:none;display:none}
+.la-video-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1a3d2b}
+.la-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
+.la-video-play img{width:100%;height:100%;object-fit:cover;display:block}
+.la-video-play::after{content:"";position:absolute;right:7%;top:50%;width:clamp(52px,13%,80px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:rgba(220,38,38,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/50% no-repeat;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .15s}
+.la-video-play:hover::after,.la-video-play:focus-visible::after{transform:translateY(-50%) scale(1.08)}
+.la-video-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.la-video p.la-video-title{margin:12px 0 4px;font-weight:700;color:#1a3d2b;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.la-video a.la-video-link{font-size:13px;color:#1a7a4a;display:inline-block}
+.la-video p.la-video-note{font-size:11px;line-height:1.6;color:#64748b;margin:6px 0 0}
+</style>
+  <h2 class="la-video-h">動画で見る</h2>
+  <div class="la-video-box">
+    <button type="button" class="la-video-play" data-yt="O0G_58VNzLc" data-title="シリーズ1：投資の失敗からFP3級まで" aria-label="動画を再生：シリーズ1：投資の失敗からFP3級まで">
+      <img src="/images/video/a.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+    </button>
+  </div>
+  <p class="la-video-title">▶ シリーズ1：投資の失敗からFP3級まで</p>
+  <a class="la-video-link" href="https://www.youtube.com/watch?v=O0G_58VNzLc" target="_blank" rel="noopener noreferrer">YouTubeで動画を開く</a>
+  <p class="la-video-note">再生ボタンを押すと YouTube（youtube-nocookie.com）から動画を読み込みます。</p>
+</section>
+<script src="/js/la-video.js" defer></script>
+
 <aside class="la-author" aria-label="この記事を書いた人" style="max-width:740px;margin:32px auto;padding:0 20px;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif"><div style="display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px"><img src="/images/fp-avatar-small.webp" loading="lazy" alt="ライフアセット" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center top;flex-shrink:0"><div><div style="font-size:11px;color:#64748b;margin-bottom:2px">この記事を書いた人</div><div style="font-size:14px;font-weight:700;color:#1a3d2b;margin-bottom:4px">ライフアセット編集部</div><p style="font-size:13px;color:#64748b;line-height:1.9;margin:0">住宅ローン・資産運用・老後資金・税金の制度など、暮らしに直結するお金の知識を発信しています。制度の数字は公的機関の公表内容で確認しています。特定の金融商品の販売・仲介は行っておりません。</p><a href="/about.html" style="display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#1a7a4a;text-decoration:none">運営者について →</a></div></div></aside>
 <footer>
   <div class="footer-inner">
