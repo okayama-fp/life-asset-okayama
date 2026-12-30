@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-29（こどもNISAの記事の書き手の表記をそろえた後） ｜ 状態: 🟢 site-check.py 問題ゼロ（143ファイル）**
+**最終チェック: 2026-12-30（全ブログ記事に動画枠を追加した後） ｜ 状態: 🟢 site-check.py 問題ゼロ（143ファイル）**
 
 ---
 
@@ -112,6 +112,7 @@
 
 | 日付 | 内容 |
 |------|------|
+| 2026-12-30 | 全ブログ記事108本（post-513を除く）の本文の終わりに「動画で見る」を追加（YouTube 5本をテーマ別に割り当て）。再生ボタンを押すまでYouTubeを読み込まず、押すと youtube-nocookie.com で再生（js/la-video.js、表紙画像は images/video/）。CSPのある19本は frame-src に youtube-nocookie.com を追加。privacy.html に「9. YouTube動画について」を追加。post-548・554 のタグ閉じ忘れ（スマホで後半が2列に詰まる）も修正。未公開動画3本はURL受領後に差し替え予定 |
 | 2026-12-27 | 運営者の訂正により、貯蓄型保険の解約年齢とFP3級の勉強を始めた年齢を「40歳」から「39歳」に統一（blog-chochiku-hoken-kaiyaku・about）。sitemap.xml・BLOG-REVIEW.md も更新 |
 | 2026-12-12 | ブログ記事3本追加（投資の続け方シリーズ）: blog-yaranakatta-kiroku・blog-kobetsukabu-benchmark・blog-nagasarenai-3kanri。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-02 | ブログ記事追加: blog-okane-kanri-3koza（お金が貯まる人の「お金の管理」・口座3分割と先取り）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新。バックログ: couples-sim.html のmeta descriptionの「無料」を言い換える |
