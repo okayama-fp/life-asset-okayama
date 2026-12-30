@@ -4,7 +4,7 @@
 > チェックの実行: リポジトリルートで `python3 tools/site-check.py`
 > 更新ルール: サイトに変更を加えたセッションでは必ずチェックを再実行し、このファイルを最新化する。
 
-**最終チェック: 2026-12-14（llms.txt・RSS・著者表示・印刷用CSSの追加後） ｜ 状態: 🟢 site-check.py 問題ゼロ（134ファイル）**
+**最終チェック: 2026-12-29（こどもNISAの記事の書き手の表記をそろえた後） ｜ 状態: 🟢 site-check.py 問題ゼロ（143ファイル）**
 
 ---
 
@@ -46,6 +46,7 @@
 | 2026-12-16 | 記事追加: blog-shogai-rourei-nenkin-65（65歳からの障害年金と老齢年金の選び方）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-18 | 記事追加: blog-okozukai-chou-5nen（体験談編）と blog-okozukai-chou-tsuzukekata（やり方編）の2本。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。同日、tedori-sim と他シミュレーター5つ・記事2本を2026年分の税制に更新（#404・#405）。site-check 問題なし |
 | 2026-12-18 | 記事追加: blog-otoshidama-toushi（お年玉の投資と児童手当のジュニアNISA）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
+| 2026-12-25 | 記事追加: blog-oya-rougo-souzoku-0en（親の老後と相続）と blog-oya-kara-koteihi（親の代から続く手数料）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-23 | 記事追加: blog-otetsudai-10en（お手伝い1回10円の体験）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-14 | 記事タイトルの改善（10本）: ①「FPが解説」削除で語尾が不自然になった post-542・post-554 ②検索結果で途中で切れる長いタイトル3本（zeisei-kaisei-2027・nennai-tetsuzuki・rockefeller）を30字台中心に短縮 ③同じテーマの重複を役割で区別（繰り上げ返済: post-459「投資とどっちが先」・post-545「期間短縮型と返済額軽減型」、ふるさと納税: post-429「活用法と落とし穴」、変動か固定: post-542「違いと選び方の基本」／post-552「2026年の金利上昇局面」） ④短く内容が伝わりにくい post-557・post-411 に具体語を追加。title・og/twitter・schema headline・h1・パンくず・ブログ一覧カード・サイト内の関連リンク（33ファイル）・llms.txt・feed.xml を一括更新、OGP画像4枚を作り直し。あわせて「FP技能士が〜」の残り表現（5ファイル）を整理。**次の候補**: 重複テーマの記事統合（繰り上げ返済4本・ふるさと納税4本）、Search Consoleの実データでのタイトル見直し |
 | 2026-12-14 | 表記ルール変更（#394〜399・運営者名は「ライフアセット」、著者欄は「ライフアセット編集部」、運営者名にFPを入れない）への追随: 著者ボックス16記事の表記を修正し運営者ページへのリンクを追加、llms.txt・feed.xml を新しいサイト名・説明で再生成（運営者ページ・最新記事を含む）、og-default・og-blog の副題と、タイトルが変わった4記事（post-538・542・545・554）のOGP画像を作り直し |
@@ -111,9 +112,11 @@
 
 | 日付 | 内容 |
 |------|------|
+| 2026-12-27 | 運営者の訂正により、貯蓄型保険の解約年齢とFP3級の勉強を始めた年齢を「40歳」から「39歳」に統一（blog-chochiku-hoken-kaiyaku・about）。sitemap.xml・BLOG-REVIEW.md も更新 |
 | 2026-12-12 | ブログ記事3本追加（投資の続け方シリーズ）: blog-yaranakatta-kiroku・blog-kobetsukabu-benchmark・blog-nagasarenai-3kanri。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP/X画像を同時更新。site-check 問題なし |
 | 2026-12-02 | ブログ記事追加: blog-okane-kanri-3koza（お金が貯まる人の「お金の管理」・口座3分割と先取り）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新。バックログ: couples-sim.html のmeta descriptionの「無料」を言い換える |
 | 2026-12-02 | ブログ記事追加: blog-ai-okane-hito-ugokasu-202612（AIは「お金」で人を動かせるのか。ユーザーのドライブのエッセイをもとに、詐欺・闇バイトの実データと家計の備えを加えて記事化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
+| 2026-12-29 | blog-kodomo-nisa-3nin: 書き手の表記を「お金の専門家ではない父親」にそろえた（題名・description・OGP・本文・著者アイコン・OGP画像）。blog/index.html・feed.xml・llms.txt・sitemap.xml を同時更新。site-check 問題ゼロ |
 | 2026-11-30 | ブログ記事追加: blog-rockefeller-okane-kyoiku（ロックフェラー家の「お小遣い帳」に学ぶ子どものお金の教育。ユーザーのドライブの台本を出典確認のうえブログ化）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
 | 2026-11-28 | ブログ記事追加: blog-nennai-tetsuzuki-2026（年内にやっておくお金の手続き2026・締め切りカレンダー）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
 | 2026-11-24 | ブログ記事追加: blog-denki-gas-hojo-saikai-202611（電気・ガス代の補助が12月使用分から再開）。旧記事 blog-fuyu-hojo-kentou-202610 に決定済みの追記を追加（dateModified・sitemap lastmod更新）。blog/index.html カード・sitemap.xml・BLOG-REVIEW.md・OGP画像を同時更新 |
